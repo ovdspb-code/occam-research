@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-21",
+  "updated": "2026-11-28",
   "source": "Curated publication records and verified DOI metadata",
   "publications": [
     {
@@ -46,32 +46,40 @@
     },
     {
       "title": "A reachability threshold for random partial orders with a power-law gap kernel",
-      "doi": "10.5281/zenodo.24333797",
+      "doi": "10.5281/zenodo.24636842",
       "type": "preprint",
       "status": "preprint",
-      "venue": "Zenodo · v0.1",
-      "date": "2026-11-18",
+      "venue": "Zenodo · v0.2",
+      "date": "2026-11-28",
       "authors": [
         "Oleg Dolgikh"
       ],
       "links": [
         {
           "label": "Zenodo",
-          "url": "https://doi.org/10.5281/zenodo.24333797"
-        },
-        {
-          "label": "ResearchGate",
-          "url": "https://www.researchgate.net/publication/418028395"
+          "url": "https://doi.org/10.5281/zenodo.24636842"
         },
         {
           "label": "Reader guide",
+          "url": "https://zenodo.org/records/24636842/files/From%20sparse%20connections%20to%20a%20predictable%20order.pdf?download=1"
+        },
+        {
+          "label": "Previous version (0.1)",
+          "url": "https://doi.org/10.5281/zenodo.24333797"
+        },
+        {
+          "label": "ResearchGate (previous version)",
+          "url": "https://www.researchgate.net/publication/418028395"
+        },
+        {
+          "label": "Previous reader guide on ResearchGate",
           "url": "https://www.researchgate.net/publication/418034436"
         }
       ],
       "source": "manual",
       "added": "2026-11-18",
       "program": "fold",
-      "version": "0.1",
+      "version": "0.2",
       "license": "cc-by-4.0",
       "anchor": "power-law-gap-reachability",
       "summary": "In a directed random graph with gap-dependent edges, a density integral determines the threshold for a path between two fixed times. It also describes the limiting order seen by a sample of fixed size.",
