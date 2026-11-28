@@ -96,26 +96,34 @@
     },
     {
       "title": "Directed structural drift from finite relaxation in adaptive resistor networks",
-      "doi": "10.5281/zenodo.24202951",
+      "doi": "10.5281/zenodo.24637377",
       "type": "preprint",
       "status": "preprint",
-      "venue": "Zenodo · v0.1",
-      "date": "2026-11-13",
+      "venue": "Zenodo · v0.2",
+      "date": "2026-11-28",
       "authors": [
         "Oleg Dolgikh"
       ],
       "links": [
         {
-          "label": "Zenodo",
-          "url": "https://doi.org/10.5281/zenodo.24202951"
-        },
-        {
-          "label": "ResearchGate",
-          "url": "https://www.researchgate.net/publication/417866813"
+          "label": "Zenodo preprint",
+          "url": "https://doi.org/10.5281/zenodo.24637377"
         },
         {
           "label": "Reader guide",
+          "url": "https://zenodo.org/records/24637377/files/How%20a%20small%20voltage%20lag%20can%20reshape%20a%20learning%20circuit.pdf?download=1"
+        },
+        {
+          "label": "ResearchGate (previous version)",
+          "url": "https://www.researchgate.net/publication/417866813"
+        },
+        {
+          "label": "Reader guide (previous version)",
           "url": "https://www.researchgate.net/publication/417867112"
+        },
+        {
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.24202951"
         }
       ],
       "source": "manual",
@@ -129,7 +137,9 @@
         "stage": "Journal route to select",
         "next": "Select a journal and prepare the manuscript for its submission requirements.",
         "order": 3
-      }
+      },
+      "version": "0.2",
+      "license": "cc-by-4.0"
     },
     {
       "title": "Coherent-resonant netting: disorder-enhanced selectivity from transient wave-like dynamics on biological connectomes",
@@ -736,25 +746,25 @@
     {
       "id": "sfp-sci006b",
       "title": "Certificates of Joint Training and Learnability Preservation in Resistive Networks",
-      "doi": "10.5281/zenodo.23080791",
+      "doi": "10.5281/zenodo.24637396",
       "type": "preprint",
       "status": "preprint",
-      "date": "2026-10-01",
+      "date": "2026-11-28",
       "authors": [
         "Oleg Dolgikh"
       ],
-      "version": "0.3",
+      "version": "0.4",
       "links": [
         {
-          "label": "Zenodo",
-          "url": "https://zenodo.org/records/23080791"
+          "label": "Zenodo preprint",
+          "url": "https://doi.org/10.5281/zenodo.24637396"
         },
         {
           "label": "Overview",
           "url": "https://occam.world/works/joint-training-learnability.html"
         },
         {
-          "label": "Zenodo preprint",
+          "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.23080791"
         }
       ],
@@ -767,35 +777,37 @@
         "score": 7,
         "next": "Define the paper’s distinct contribution and compare it with the nearest physical-learning guarantees.",
         "order": 14
-      }
+      },
+      "venue": "Zenodo · v0.4",
+      "license": "cc-by-4.0"
     },
     {
       "id": "vcs-core",
       "title": "Structural Safety of Local Physical Learning: Initial-data certificates, topology-changing convergence, and boundary-response stability in resistor networks",
-      "doi": "10.5281/zenodo.23032195",
+      "doi": "10.5281/zenodo.24637385",
       "type": "preprint",
       "status": "preprint",
-      "date": "2026-09-29",
+      "date": "2026-11-28",
       "authors": [
         "Oleg Dolgikh"
       ],
-      "version": "0.2.1",
+      "version": "0.3",
       "links": [
         {
-          "label": "Zenodo",
-          "url": "https://zenodo.org/records/23032195"
+          "label": "Zenodo preprint",
+          "url": "https://doi.org/10.5281/zenodo.24637385"
         },
         {
           "label": "Overview",
           "url": "https://occam.world/works/structural-safety.html"
         },
         {
-          "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.23032195"
+          "label": "ResearchGate companion (previous version)",
+          "url": "https://www.researchgate.net/publication/415203544"
         },
         {
-          "label": "ResearchGate companion",
-          "url": "https://www.researchgate.net/publication/415203544"
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.23032195"
         }
       ],
       "source": "verified Zenodo API",
@@ -807,7 +819,9 @@
         "score": 7,
         "next": "Identify the strongest standalone theorem and distinguish it from the joint-training result.",
         "order": 13
-      }
+      },
+      "venue": "Zenodo · v0.3",
+      "license": "cc-by-4.0"
     },
     {
       "title": "Programming the learning-response matrix in adaptive resistor ladders",
@@ -816,10 +830,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.23783971",
-      "venue": "Zenodo",
-      "date": "2026-10-30",
-      "version": "0.2.1",
+      "doi": "10.5281/zenodo.24637428",
+      "venue": "Zenodo · v0.2.2",
+      "date": "2026-11-28",
+      "version": "0.2.2",
       "license": "cc-by-4.0",
       "anchor": "learning-response",
       "program": "physical-learning",
@@ -834,11 +848,15 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.23783971"
+          "url": "https://doi.org/10.5281/zenodo.24637428"
         },
         {
-          "label": "ResearchGate",
+          "label": "ResearchGate (previous version)",
           "url": "https://www.researchgate.net/publication/417156794"
+        },
+        {
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.24156125"
         }
       ]
     },
@@ -849,10 +867,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.23882510",
-      "venue": "Zenodo",
-      "date": "2026-11-02",
-      "version": "0.1",
+      "doi": "10.5281/zenodo.24637443",
+      "venue": "Zenodo · v0.2",
+      "date": "2026-11-28",
+      "version": "0.2",
       "license": "cc-by-4.0",
       "anchor": "observation-limited-preparation",
       "program": "physical-learning",
@@ -867,11 +885,23 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.23882510"
+          "url": "https://doi.org/10.5281/zenodo.24637443"
         },
         {
-          "label": "ResearchGate",
+          "label": "Reader guide",
+          "url": "https://zenodo.org/records/24637443/files/When%20measurement%20hides%20a%20fast%20capability.pdf?download=1"
+        },
+        {
+          "label": "Reader guide (Russian)",
+          "url": "https://zenodo.org/records/24637443/files/%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%B8%D0%B7%D0%BC%D0%B5%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BA%D1%80%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%20%D0%B1%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%81%D0%BF%D0%BE%D1%81%D0%BE%D0%B1%20%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B8.pdf?download=1"
+        },
+        {
+          "label": "ResearchGate (previous version)",
           "url": "https://www.researchgate.net/publication/417334580"
+        },
+        {
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.24156130"
         }
       ]
     },
@@ -882,10 +912,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24047675",
-      "venue": "Zenodo",
-      "date": "2026-11-08",
-      "version": "0.1",
+      "doi": "10.5281/zenodo.24637397",
+      "venue": "Zenodo · v0.2",
+      "date": "2026-11-28",
+      "version": "0.2",
       "license": "cc-by-4.0",
       "anchor": "work-induced-specialization",
       "program": "physical-learning",
@@ -899,15 +929,23 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24047675"
-        },
-        {
-          "label": "ResearchGate",
-          "url": "https://www.researchgate.net/publication/417618902"
+          "url": "https://doi.org/10.5281/zenodo.24637397"
         },
         {
           "label": "Reader guide",
+          "url": "https://zenodo.org/records/24637397/files/Why%20efficient%20work%20can%20help%20some%20future%20tasks%20and%20hinder%20others.pdf?download=1"
+        },
+        {
+          "label": "ResearchGate (previous version)",
+          "url": "https://www.researchgate.net/publication/417618902"
+        },
+        {
+          "label": "Reader guide (previous version)",
           "url": "https://www.researchgate.net/publication/417624670"
+        },
+        {
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.24047675"
         }
       ],
       "featured": true,
@@ -921,10 +959,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.23977239",
-      "venue": "Zenodo",
-      "date": "2026-11-05",
-      "version": "0.2 (editorial update 2026-11-05)",
+      "doi": "10.5281/zenodo.24637434",
+      "venue": "Zenodo · v0.3",
+      "date": "2026-11-28",
+      "version": "0.3",
       "license": "cc-by-4.0",
       "anchor": "preparation-costs",
       "program": "physical-learning",
@@ -939,11 +977,27 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.23977239"
+          "url": "https://doi.org/10.5281/zenodo.24637434"
         },
         {
-          "label": "ResearchGate",
+          "label": "Visual companion",
+          "url": "https://zenodo.org/records/24637434/files/The%20cost%20of%20preparing%20a%20response%20a%20visual%20guide.pdf?download=1"
+        },
+        {
+          "label": "Reader guide",
+          "url": "https://zenodo.org/records/24637434/files/The%20hidden%20cost%20of%20changing%20a%20learning%20response.pdf?download=1"
+        },
+        {
+          "label": "Reader guide (Russian)",
+          "url": "https://zenodo.org/records/24637434/files/%D0%A1%D0%BA%D1%80%D1%8B%D1%82%D0%B0%D1%8F%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BE%D1%82%D0%BA%D0%BB%D0%B8%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf?download=1"
+        },
+        {
+          "label": "ResearchGate (previous version)",
           "url": "https://www.researchgate.net/publication/417296612"
+        },
+        {
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.23977239"
         }
       ]
     },
@@ -954,10 +1008,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.23603550",
-      "venue": "Zenodo",
-      "date": "2026-10-23",
-      "version": "0.3",
+      "doi": "10.5281/zenodo.24637410",
+      "venue": "Zenodo · v0.4",
+      "date": "2026-11-28",
+      "version": "0.4",
       "license": "cc-by-4.0",
       "anchor": "observation-based-control",
       "program": "physical-learning",
@@ -971,11 +1025,15 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.23603550"
+          "url": "https://doi.org/10.5281/zenodo.24637410"
         },
         {
-          "label": "ResearchGate",
+          "label": "ResearchGate (previous version)",
           "url": "https://www.researchgate.net/publication/416322235"
+        },
+        {
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.24156050"
         }
       ]
     },
@@ -986,10 +1044,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.23603564",
-      "venue": "Zenodo",
-      "date": "2026-10-23",
-      "version": "0.2",
+      "doi": "10.5281/zenodo.24637407",
+      "venue": "Zenodo · v0.3",
+      "date": "2026-11-28",
+      "version": "0.3",
       "license": "cc-by-4.0",
       "anchor": "safe-probing",
       "program": "physical-learning",
@@ -1003,11 +1061,15 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.23603564"
+          "url": "https://doi.org/10.5281/zenodo.24637407"
         },
         {
-          "label": "ResearchGate",
+          "label": "ResearchGate (previous version)",
           "url": "https://www.researchgate.net/publication/417013983"
+        },
+        {
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.24156051"
         }
       ]
     },
@@ -1054,10 +1116,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.23603425",
-      "venue": "Zenodo",
-      "date": "2026-10-23",
-      "version": "2.1",
+      "doi": "10.5281/zenodo.24637426",
+      "venue": "Zenodo · v2.2",
+      "date": "2026-11-28",
+      "version": "2.2",
       "license": "cc-by-4.0",
       "anchor": "safe-memory-reconfiguration",
       "program": "physical-learning",
@@ -1071,11 +1133,15 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.23603425"
+          "url": "https://doi.org/10.5281/zenodo.24637426"
         },
         {
-          "label": "ResearchGate",
+          "label": "ResearchGate (previous version)",
           "url": "https://www.researchgate.net/publication/416242972"
+        },
+        {
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.24155878"
         }
       ]
     },
@@ -1086,10 +1152,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.23603495",
-      "venue": "Zenodo",
-      "date": "2026-10-23",
-      "version": "0.5",
+      "doi": "10.5281/zenodo.24637427",
+      "venue": "Zenodo · v0.6",
+      "date": "2026-11-28",
+      "version": "0.6",
       "license": "cc-by-4.0",
       "anchor": "temporal-observability",
       "program": "physical-learning",
@@ -1103,11 +1169,15 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.23603495"
+          "url": "https://doi.org/10.5281/zenodo.24637427"
         },
         {
-          "label": "ResearchGate",
+          "label": "ResearchGate (previous version)",
           "url": "https://www.researchgate.net/publication/416254967"
+        },
+        {
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.24156019"
         }
       ]
     },
@@ -1155,10 +1225,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.23655709",
-      "venue": "Zenodo",
-      "date": "2026-10-26",
-      "version": "0.3",
+      "doi": "10.5281/zenodo.24637364",
+      "venue": "Zenodo · v0.4",
+      "date": "2026-11-28",
+      "version": "0.4",
       "license": "cc-by-4.0",
       "anchor": "learning-trajectory-bounds",
       "program": "physical-learning",
@@ -1173,11 +1243,15 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.23655709"
+          "url": "https://doi.org/10.5281/zenodo.24637364"
         },
         {
-          "label": "ResearchGate",
+          "label": "ResearchGate (previous version)",
           "url": "https://www.researchgate.net/publication/416825144"
+        },
+        {
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.24156089"
         }
       ]
     },
@@ -1212,10 +1286,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.22087107",
-      "venue": "Zenodo",
-      "date": "2026-08-25",
-      "version": "1.0",
+      "doi": "10.5281/zenodo.24637382",
+      "venue": "Zenodo · v1.1",
+      "date": "2026-11-28",
+      "version": "1.1",
       "license": "cc-by-4.0",
       "anchor": "higher-order-representability",
       "program": "other",
@@ -1230,6 +1304,10 @@
       "links": [
         {
           "label": "Zenodo technical report",
+          "url": "https://doi.org/10.5281/zenodo.24637382"
+        },
+        {
+          "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.22087107"
         }
       ]
