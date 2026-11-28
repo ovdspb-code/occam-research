@@ -1018,10 +1018,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.23919157",
-      "venue": "Zenodo",
-      "date": "2026-11-03",
-      "version": "1",
+      "doi": "10.5281/zenodo.24636905",
+      "venue": "Zenodo · v1.1",
+      "date": "2026-11-28",
+      "version": "1.1",
       "license": "cc-by-4.0",
       "anchor": "paid-diagnosis",
       "program": "physical-learning",
@@ -1038,8 +1038,12 @@
           "url": "https://doi.org/10.5281/zenodo.23919157"
         },
         {
-          "label": "ResearchGate",
+          "label": "ResearchGate (previous version)",
           "url": "https://www.researchgate.net/publication/417398907"
+        },
+        {
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.23919157"
         }
       ]
     },
@@ -1114,10 +1118,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.23603582",
-      "venue": "Zenodo",
-      "date": "2026-10-23",
-      "version": "1.1",
+      "doi": "10.5281/zenodo.24636930",
+      "venue": "Zenodo · v1.2",
+      "date": "2026-11-28",
+      "version": "1.2",
       "license": "cc-by-4.0",
       "anchor": "restoring-function",
       "program": "physical-learning",
@@ -1135,8 +1139,12 @@
           "url": "https://doi.org/10.5281/zenodo.23603582"
         },
         {
-          "label": "ResearchGate",
+          "label": "ResearchGate (previous version)",
           "url": "https://www.researchgate.net/publication/416699790"
+        },
+        {
+          "label": "Previous Zenodo version",
+          "url": "https://doi.org/10.5281/zenodo.23603582"
         }
       ]
     },
