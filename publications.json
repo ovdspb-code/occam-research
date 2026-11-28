@@ -4,28 +4,32 @@
   "publications": [
     {
       "title": "Merger Times and Genealogies in a Finite Gaussian Sticky-Particle Gas",
-      "doi": "10.5281/zenodo.24410493",
+      "doi": "10.5281/zenodo.24636767",
       "type": "preprint",
       "status": "preprint",
-      "venue": "Zenodo · v0.1",
-      "date": "2026-11-21",
+      "venue": "Zenodo · v0.2",
+      "date": "2026-11-28",
       "authors": [
         "Oleg Dolgikh"
       ],
       "links": [
         {
           "label": "Zenodo",
-          "url": "https://doi.org/10.5281/zenodo.24410493"
+          "url": "https://doi.org/10.5281/zenodo.24636767"
         },
         {
           "label": "Reader guide",
-          "url": "https://zenodo.org/records/24410493/files/Same%20merger%20times%2C%20different%20histories.pdf?download=1"
+          "url": "https://zenodo.org/records/24636767/files/Same%20merger%20times%2C%20different%20histories.pdf?download=1"
+        },
+        {
+          "label": "Previous version (0.1)",
+          "url": "https://doi.org/10.5281/zenodo.24410493"
         }
       ],
       "source": "manual",
       "added": "2026-11-21",
       "program": "fold",
-      "version": "0.1",
+      "version": "0.2",
       "license": "cc-by-4.0",
       "anchor": "merger-times-and-genealogies",
       "summary": "Four sticky particles can share the same collision times and form different groups. The paper gives the conditional weights of complete merger histories in a finite Gaussian chain and bounds the probability of a prescribed sequence of mergers of labelled cores in common time windows.",
