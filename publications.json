@@ -1064,8 +1064,12 @@
           "url": "https://doi.org/10.5281/zenodo.24637407"
         },
         {
-          "label": "ResearchGate (previous version)",
+          "label": "ResearchGate",
           "url": "https://www.researchgate.net/publication/417013983"
+        },
+        {
+          "label": "English reader guide on ResearchGate",
+          "url": "https://www.researchgate.net/publication/417966918"
         },
         {
           "label": "Previous Zenodo version",
