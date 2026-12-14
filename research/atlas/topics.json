@@ -246,7 +246,7 @@
         "Random partial orders": 5,
         "Origins of order": 21,
         "Physical carriers": 29,
-        "State and environment": 92,
+        "State and environment": 95,
         "Costs and scales": 29,
         "Open measurements": 17
       }
@@ -388,7 +388,7 @@
     {
       "name": "State and environment",
       "question": "How much of a later process is specified by a local state and how much by its environment?",
-      "entries": 90,
+      "entries": 142,
       "selected": [
         {
           "title": "Sufficiency of a description of acquired form",
@@ -397,7 +397,7 @@
         }
       ],
       "links": {
-        "The formation question": 92,
+        "The formation question": 95,
         "Limits of local descriptions": 4,
         "Origins of order": 1,
         "Physical carriers": 18,
@@ -6180,6 +6180,370 @@
           "paper": null,
           "topic": "State and environment",
           "status": "Result"
+        },
+        {
+          "id": "54730c8f89ce41",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "59a9592cc94948",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "0f4b3ffc9497b6",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "616a7f73cd168b",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "f8e29645e2aad8",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "3d27dc16cba0d3",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "7441fb453771ac",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "a5567e20b1ecf7",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "4ca125e18d611f",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "017ae415af4cd6",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "72a02ab1835569",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "fe1589beef8e16",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "74ee9698de6922",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "20177744105034",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "eded0f0b0d0981",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "82d47368012051",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "47d3cf03714667",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "4e711c47e74b60",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "4b717fac692895",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "850593d05562df",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "c147cb985468cf",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "70a8a486d49391",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "e2b24feaa62471",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "0faae0db3d9ac5",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "3e6df80841dc0f",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "6c5d3df47d3612",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "9cbd5573ff782b",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "8946156caa2fa4",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "4cbd591ea93918",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "93fcc8bac68a58",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "c661e33fb7679d",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "4f1cb1c735088f",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "cf29fcb4c4de9e",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "fda0260f344967",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "35b63108ef695f",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "30453f54b01e67",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "c7b358ee9024d3",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "2925d5987dfdd5",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "6f4a1aaf76cb0a",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "bfb01f2dd9c944",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "f02a0b3d0ad60f",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "d86608fd67db8b",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "4e13caaaf970d0",
+          "label": "State and environment · preliminary",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Preliminary"
+        },
+        {
+          "id": "2b3ccd2c70952a",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "d5896c66d82e1f",
+          "label": "State and environment · preliminary",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Preliminary"
+        },
+        {
+          "id": "c543988ba2a1cd",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "92da8a60509775",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "f2dfe8dbbd17c7",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "7432fe3214abe1",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "24443afcb9114f",
+          "label": "State and environment · limited result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Limited result"
+        },
+        {
+          "id": "da4ee075c13d40",
+          "label": "State and environment · limited result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Limited result"
+        },
+        {
+          "id": "345360fa84bcb5",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
         }
       ],
       "edges": [
@@ -12104,12 +12468,785 @@
           "f2f126071b03a3",
           "refines",
           false
+        ],
+        [
+          "54730c8f89ce41",
+          "4d98893e06cf66",
+          "refines",
+          false
+        ],
+        [
+          "59a9592cc94948",
+          "54730c8f89ce41",
+          "refines",
+          false
+        ],
+        [
+          "0f4b3ffc9497b6",
+          "59a9592cc94948",
+          "refines",
+          false
+        ],
+        [
+          "616a7f73cd168b",
+          "0f4b3ffc9497b6",
+          "refines",
+          false
+        ],
+        [
+          "f8e29645e2aad8",
+          "616a7f73cd168b",
+          "refines",
+          false
+        ],
+        [
+          "3d27dc16cba0d3",
+          "f8e29645e2aad8",
+          "refines",
+          false
+        ],
+        [
+          "7441fb453771ac",
+          "3d27dc16cba0d3",
+          "refines",
+          false
+        ],
+        [
+          "7441fb453771ac",
+          "59a9592cc94948",
+          "refines",
+          false
+        ],
+        [
+          "a5567e20b1ecf7",
+          "7441fb453771ac",
+          "refines",
+          false
+        ],
+        [
+          "4ca125e18d611f",
+          "a5567e20b1ecf7",
+          "refines",
+          false
+        ],
+        [
+          "017ae415af4cd6",
+          "4ca125e18d611f",
+          "refines",
+          false
+        ],
+        [
+          "72a02ab1835569",
+          "017ae415af4cd6",
+          "refines",
+          false
+        ],
+        [
+          "fe1589beef8e16",
+          "72a02ab1835569",
+          "refines",
+          false
+        ],
+        [
+          "74ee9698de6922",
+          "72a02ab1835569",
+          "refines",
+          false
+        ],
+        [
+          "20177744105034",
+          "fe1589beef8e16",
+          "refines",
+          false
+        ],
+        [
+          "eded0f0b0d0981",
+          "74ee9698de6922",
+          "refines",
+          false
+        ],
+        [
+          "82d47368012051",
+          "20177744105034",
+          "refines",
+          false
+        ],
+        [
+          "47d3cf03714667",
+          "82d47368012051",
+          "refines",
+          false
+        ],
+        [
+          "4e711c47e74b60",
+          "47d3cf03714667",
+          "refines",
+          false
+        ],
+        [
+          "4b717fac692895",
+          "47d3cf03714667",
+          "refines",
+          false
+        ],
+        [
+          "850593d05562df",
+          "47d3cf03714667",
+          "refines",
+          false
+        ],
+        [
+          "c147cb985468cf",
+          "4b717fac692895",
+          "refines",
+          false
+        ],
+        [
+          "70a8a486d49391",
+          "850593d05562df",
+          "refines",
+          false
+        ],
+        [
+          "e2b24feaa62471",
+          "c147cb985468cf",
+          "refines",
+          false
+        ],
+        [
+          "e2b24feaa62471",
+          "850593d05562df",
+          "refines",
+          false
+        ],
+        [
+          "0faae0db3d9ac5",
+          "e2b24feaa62471",
+          "refines",
+          false
+        ],
+        [
+          "0faae0db3d9ac5",
+          "70a8a486d49391",
+          "refines",
+          false
+        ],
+        [
+          "3e6df80841dc0f",
+          "0faae0db3d9ac5",
+          "refines",
+          false
+        ],
+        [
+          "3e6df80841dc0f",
+          "70a8a486d49391",
+          "refines",
+          false
+        ],
+        [
+          "6c5d3df47d3612",
+          "3e6df80841dc0f",
+          "refines",
+          false
+        ],
+        [
+          "6c5d3df47d3612",
+          "20177744105034",
+          "refines",
+          false
+        ],
+        [
+          "9cbd5573ff782b",
+          "6c5d3df47d3612",
+          "refines",
+          false
+        ],
+        [
+          "9cbd5573ff782b",
+          "850593d05562df",
+          "refines",
+          false
+        ],
+        [
+          "8946156caa2fa4",
+          "54730c8f89ce41",
+          "refines",
+          false
+        ],
+        [
+          "4cbd591ea93918",
+          "59a9592cc94948",
+          "refines",
+          false
+        ],
+        [
+          "4cbd591ea93918",
+          "0f4b3ffc9497b6",
+          "refines",
+          false
+        ],
+        [
+          "93fcc8bac68a58",
+          "4d98893e06cf66",
+          "refines",
+          false
+        ],
+        [
+          "8946156caa2fa4",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "017ae415af4cd6",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "47d3cf03714667",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "82d47368012051",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "0faae0db3d9ac5",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "3e6df80841dc0f",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "9cbd5573ff782b",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "c661e33fb7679d",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "c661e33fb7679d",
+          "47d3cf03714667",
+          "refines",
+          false
+        ],
+        [
+          "4f1cb1c735088f",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "4f1cb1c735088f",
+          "c661e33fb7679d",
+          "refines",
+          false
+        ],
+        [
+          "4f1cb1c735088f",
+          "e2b24feaa62471",
+          "refines",
+          false
+        ],
+        [
+          "4f1cb1c735088f",
+          "850593d05562df",
+          "refines",
+          false
+        ],
+        [
+          "cf29fcb4c4de9e",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "cf29fcb4c4de9e",
+          "4f1cb1c735088f",
+          "refines",
+          false
+        ],
+        [
+          "cf29fcb4c4de9e",
+          "c661e33fb7679d",
+          "refines",
+          false
+        ],
+        [
+          "cf29fcb4c4de9e",
+          "47d3cf03714667",
+          "refines",
+          false
+        ],
+        [
+          "fda0260f344967",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "fda0260f344967",
+          "cf29fcb4c4de9e",
+          "refines",
+          false
+        ],
+        [
+          "fda0260f344967",
+          "47d3cf03714667",
+          "refines",
+          false
+        ],
+        [
+          "fda0260f344967",
+          "59a9592cc94948",
+          "refines",
+          false
+        ],
+        [
+          "35b63108ef695f",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "35b63108ef695f",
+          "fda0260f344967",
+          "refines",
+          false
+        ],
+        [
+          "35b63108ef695f",
+          "cf29fcb4c4de9e",
+          "refines",
+          false
+        ],
+        [
+          "35b63108ef695f",
+          "850593d05562df",
+          "refines",
+          false
+        ],
+        [
+          "30453f54b01e67",
+          "35b63108ef695f",
+          "refines",
+          false
+        ],
+        [
+          "c7b358ee9024d3",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "c7b358ee9024d3",
+          "35b63108ef695f",
+          "refines",
+          false
+        ],
+        [
+          "c7b358ee9024d3",
+          "30453f54b01e67",
+          "refines",
+          false
+        ],
+        [
+          "c7b358ee9024d3",
+          "fda0260f344967",
+          "refines",
+          false
+        ],
+        [
+          "2925d5987dfdd5",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "2925d5987dfdd5",
+          "c7b358ee9024d3",
+          "refines",
+          false
+        ],
+        [
+          "2925d5987dfdd5",
+          "35b63108ef695f",
+          "refines",
+          false
+        ],
+        [
+          "2925d5987dfdd5",
+          "fda0260f344967",
+          "refines",
+          false
+        ],
+        [
+          "6f4a1aaf76cb0a",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "6f4a1aaf76cb0a",
+          "2925d5987dfdd5",
+          "refines",
+          false
+        ],
+        [
+          "6f4a1aaf76cb0a",
+          "c7b358ee9024d3",
+          "refines",
+          false
+        ],
+        [
+          "6f4a1aaf76cb0a",
+          "fda0260f344967",
+          "refines",
+          false
+        ],
+        [
+          "bfb01f2dd9c944",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "bfb01f2dd9c944",
+          "fda0260f344967",
+          "refines",
+          false
+        ],
+        [
+          "bfb01f2dd9c944",
+          "6f4a1aaf76cb0a",
+          "refines",
+          false
+        ],
+        [
+          "bfb01f2dd9c944",
+          "2925d5987dfdd5",
+          "refines",
+          false
+        ],
+        [
+          "f02a0b3d0ad60f",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "f02a0b3d0ad60f",
+          "2925d5987dfdd5",
+          "related",
+          false
+        ],
+        [
+          "f02a0b3d0ad60f",
+          "fda0260f344967",
+          "refines",
+          false
+        ],
+        [
+          "f02a0b3d0ad60f",
+          "bfb01f2dd9c944",
+          "related",
+          false
+        ],
+        [
+          "d86608fd67db8b",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "d86608fd67db8b",
+          "bfb01f2dd9c944",
+          "refines",
+          false
+        ],
+        [
+          "d86608fd67db8b",
+          "f02a0b3d0ad60f",
+          "refines",
+          false
+        ],
+        [
+          "d86608fd67db8b",
+          "fda0260f344967",
+          "refines",
+          false
+        ],
+        [
+          "d86608fd67db8b",
+          "0faae0db3d9ac5",
+          "refines",
+          false
+        ],
+        [
+          "4e13caaaf970d0",
+          "d86608fd67db8b",
+          "refines",
+          false
+        ],
+        [
+          "4e13caaaf970d0",
+          "f02a0b3d0ad60f",
+          "refines",
+          false
+        ],
+        [
+          "4e13caaaf970d0",
+          "2925d5987dfdd5",
+          "refines",
+          false
+        ],
+        [
+          "4e13caaaf970d0",
+          "bfb01f2dd9c944",
+          "refines",
+          false
+        ],
+        [
+          "2b3ccd2c70952a",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "2b3ccd2c70952a",
+          "d86608fd67db8b",
+          "refines",
+          false
+        ],
+        [
+          "2b3ccd2c70952a",
+          "cf29fcb4c4de9e",
+          "refines",
+          false
+        ],
+        [
+          "2b3ccd2c70952a",
+          "0faae0db3d9ac5",
+          "refines",
+          false
+        ],
+        [
+          "2b3ccd2c70952a",
+          "4e13caaaf970d0",
+          "refines",
+          false
+        ],
+        [
+          "d5896c66d82e1f",
+          "c7b358ee9024d3",
+          "refines",
+          false
+        ],
+        [
+          "d5896c66d82e1f",
+          "30453f54b01e67",
+          "refines",
+          false
+        ],
+        [
+          "d5896c66d82e1f",
+          "2b3ccd2c70952a",
+          "refines",
+          false
+        ],
+        [
+          "c543988ba2a1cd",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "c543988ba2a1cd",
+          "4e13caaaf970d0",
+          "refines",
+          false
+        ],
+        [
+          "c543988ba2a1cd",
+          "2925d5987dfdd5",
+          "refines",
+          false
+        ],
+        [
+          "c543988ba2a1cd",
+          "f02a0b3d0ad60f",
+          "refines",
+          false
+        ],
+        [
+          "c543988ba2a1cd",
+          "2b3ccd2c70952a",
+          "refines",
+          false
+        ],
+        [
+          "92da8a60509775",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "92da8a60509775",
+          "c543988ba2a1cd",
+          "refines",
+          false
+        ],
+        [
+          "92da8a60509775",
+          "0faae0db3d9ac5",
+          "refines",
+          false
+        ],
+        [
+          "92da8a60509775",
+          "d86608fd67db8b",
+          "refines",
+          false
+        ],
+        [
+          "92da8a60509775",
+          "2b3ccd2c70952a",
+          "refines",
+          false
+        ],
+        [
+          "f2dfe8dbbd17c7",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "f2dfe8dbbd17c7",
+          "c543988ba2a1cd",
+          "refines",
+          false
+        ],
+        [
+          "f2dfe8dbbd17c7",
+          "92da8a60509775",
+          "refines",
+          false
+        ],
+        [
+          "f2dfe8dbbd17c7",
+          "d86608fd67db8b",
+          "refines",
+          false
+        ],
+        [
+          "f2dfe8dbbd17c7",
+          "2b3ccd2c70952a",
+          "refines",
+          false
+        ],
+        [
+          "7432fe3214abe1",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "7432fe3214abe1",
+          "f2dfe8dbbd17c7",
+          "refines",
+          false
+        ],
+        [
+          "7432fe3214abe1",
+          "92da8a60509775",
+          "refines",
+          false
+        ],
+        [
+          "7432fe3214abe1",
+          "2b3ccd2c70952a",
+          "refines",
+          false
+        ],
+        [
+          "7432fe3214abe1",
+          "0faae0db3d9ac5",
+          "refines",
+          false
+        ],
+        [
+          "24443afcb9114f",
+          "7432fe3214abe1",
+          "refines",
+          false
+        ],
+        [
+          "24443afcb9114f",
+          "92da8a60509775",
+          "refines",
+          false
+        ],
+        [
+          "24443afcb9114f",
+          "0faae0db3d9ac5",
+          "refines",
+          false
+        ],
+        [
+          "da4ee075c13d40",
+          "24443afcb9114f",
+          "refines",
+          false
+        ],
+        [
+          "da4ee075c13d40",
+          "7432fe3214abe1",
+          "refines",
+          false
+        ],
+        [
+          "da4ee075c13d40",
+          "92da8a60509775",
+          "refines",
+          false
+        ],
+        [
+          "345360fa84bcb5",
+          "a5567e20b1ecf7",
+          "refines",
+          false
+        ],
+        [
+          "345360fa84bcb5",
+          "0e89c18ad2826a",
+          "refines",
+          false
+        ],
+        [
+          "345360fa84bcb5",
+          "fe1589beef8e16",
+          "refines",
+          false
         ]
       ],
       "findings": {
         "entries": {
           "404025c073f12d": {
-            "scientific_verification": "The analytical conclusion was independently reproduced using AI within the stated model. External human verification is pending.",
             "novelty": "Publication novelty has not been assessed."
           },
           "f3f5559466616e": {
@@ -12146,7 +13283,58 @@
           "084d3d5887b238": {},
           "b903550f5c0403": {},
           "93b5618823eeb9": {},
-          "2c77e9edd13955": {}
+          "2c77e9edd13955": {},
+          "54730c8f89ce41": {},
+          "59a9592cc94948": {},
+          "0f4b3ffc9497b6": {},
+          "616a7f73cd168b": {},
+          "f8e29645e2aad8": {},
+          "3d27dc16cba0d3": {},
+          "7441fb453771ac": {},
+          "a5567e20b1ecf7": {},
+          "4ca125e18d611f": {},
+          "017ae415af4cd6": {},
+          "72a02ab1835569": {},
+          "fe1589beef8e16": {},
+          "74ee9698de6922": {},
+          "20177744105034": {},
+          "eded0f0b0d0981": {},
+          "82d47368012051": {},
+          "47d3cf03714667": {},
+          "4e711c47e74b60": {},
+          "4b717fac692895": {},
+          "850593d05562df": {},
+          "c147cb985468cf": {},
+          "70a8a486d49391": {},
+          "e2b24feaa62471": {},
+          "0faae0db3d9ac5": {},
+          "3e6df80841dc0f": {},
+          "6c5d3df47d3612": {},
+          "9cbd5573ff782b": {},
+          "8946156caa2fa4": {},
+          "4cbd591ea93918": {},
+          "c661e33fb7679d": {},
+          "4f1cb1c735088f": {},
+          "cf29fcb4c4de9e": {},
+          "fda0260f344967": {},
+          "35b63108ef695f": {},
+          "30453f54b01e67": {},
+          "c7b358ee9024d3": {},
+          "2925d5987dfdd5": {},
+          "6f4a1aaf76cb0a": {},
+          "bfb01f2dd9c944": {},
+          "f02a0b3d0ad60f": {},
+          "d86608fd67db8b": {},
+          "4e13caaaf970d0": {},
+          "2b3ccd2c70952a": {},
+          "d5896c66d82e1f": {},
+          "c543988ba2a1cd": {},
+          "92da8a60509775": {},
+          "f2dfe8dbbd17c7": {},
+          "7432fe3214abe1": {},
+          "24443afcb9114f": {},
+          "da4ee075c13d40": {},
+          "345360fa84bcb5": {}
         },
         "style": {
           "accent": "#E7BA52",
