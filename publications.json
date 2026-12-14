@@ -1114,8 +1114,12 @@
           "url": "https://researchgate.net/profile/Oleg-Dolgikh-3/publication/417929343_Why_safe_control_can_need_an_extra_slot_-_a_reader%27s_guide/data/6b0d9e21205d2039ce9a554c/Why-a-safe-experiment-can-need-one-extra-slot.pdf"
         },
         {
-          "label": "ResearchGate (previous version)",
+          "label": "ResearchGate",
           "url": "https://www.researchgate.net/publication/416322235"
+        },
+        {
+          "label": "Illustrated reader guide on ResearchGate",
+          "url": "https://www.researchgate.net/publication/416322237"
         },
         {
           "label": "Previous Zenodo version",
@@ -1296,6 +1300,10 @@
         {
           "label": "English reader guide on ResearchGate",
           "url": "https://www.researchgate.net/publication/417381778"
+        },
+        {
+          "label": "Russian reader guide on ResearchGate",
+          "url": "https://www.researchgate.net/publication/417379310"
         },
         {
           "label": "Previous Zenodo version",
