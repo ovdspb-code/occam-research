@@ -388,7 +388,7 @@
     {
       "name": "State and environment",
       "question": "How much of a later process is specified by a local state and how much by its environment?",
-      "entries": 156,
+      "entries": 158,
       "selected": [
         {
           "title": "Sufficiency of a description of acquired form",
@@ -6638,6 +6638,20 @@
         },
         {
           "id": "f4ebf5e2fb1316",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "25dec9a74cb97b",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "3626bd108faf05",
           "label": "State and environment · under review",
           "paper": null,
           "topic": "State and environment",
@@ -13592,6 +13606,42 @@
           "98893f2df77bb9",
           "refines",
           false
+        ],
+        [
+          "25dec9a74cb97b",
+          "93fcc8bac68a58",
+          "refines",
+          false
+        ],
+        [
+          "25dec9a74cb97b",
+          "006cd60466e67a",
+          "refines",
+          false
+        ],
+        [
+          "25dec9a74cb97b",
+          "da4ee075c13d40",
+          "refines",
+          false
+        ],
+        [
+          "25dec9a74cb97b",
+          "f4ebf5e2fb1316",
+          "refines",
+          false
+        ],
+        [
+          "3626bd108faf05",
+          "25dec9a74cb97b",
+          "refines",
+          false
+        ],
+        [
+          "3626bd108faf05",
+          "006cd60466e67a",
+          "refines",
+          false
         ]
       ],
       "findings": {
@@ -13698,7 +13748,9 @@
           "98893f2df77bb9": {},
           "ca7daf852351f4": {},
           "006cd60466e67a": {},
-          "f4ebf5e2fb1316": {}
+          "f4ebf5e2fb1316": {},
+          "25dec9a74cb97b": {},
+          "3626bd108faf05": {}
         },
         "style": {
           "accent": "#E7BA52",
