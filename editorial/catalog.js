@@ -104,7 +104,8 @@ function publicationCard(record, { featured, candidate, scale } = {}) {
   const facts = [
     ['Publication status', publicationStatus(record)],
     ['Verification', verification(record)],
-    ['DOI', record.doi],
+    [record.version_doi ? 'DOI (all versions)' : 'DOI', record.doi],
+    ['Version DOI', record.version_doi],
     ['Version', record.venue?.includes(`v${record.version}`) ? '' : record.version],
     ['License', record.license?.toUpperCase().replace(/-/g, ' ')],
   ];
@@ -157,7 +158,7 @@ function renderCandidates(outlet, catalogue) {
 }
 
 function searchableText(record) {
-  return [record.title, record.authors, record.doi, record.summary].join(' ').toLowerCase();
+  return [record.title, record.authors, record.doi, record.version_doi, record.summary].join(' ').toLowerCase();
 }
 
 function renderCatalogue(outlet, technical, records) {

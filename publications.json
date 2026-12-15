@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "source": "Curated publication records and verified DOI metadata",
   "publications": [
     {
@@ -42,18 +42,18 @@
     },
     {
       "title": "Merger Times and Genealogies in a Finite Gaussian Sticky-Particle Gas",
-      "doi": "10.5281/zenodo.24957648",
+      "doi": "10.5281/zenodo.24410492",
       "type": "preprint",
       "status": "preprint",
-      "venue": "Zenodo · v0.2.1",
-      "date": "2026-12-08",
+      "venue": "Zenodo · v0.2.2",
+      "date": "2026-12-15",
       "authors": [
         "Oleg Dolgikh"
       ],
       "links": [
         {
           "label": "Zenodo",
-          "url": "https://doi.org/10.5281/zenodo.24957648"
+          "url": "https://doi.org/10.5281/zenodo.24410492"
         },
         {
           "label": "ResearchGate",
@@ -69,7 +69,7 @@
         },
         {
           "label": "Reader guide",
-          "url": "https://zenodo.org/records/24957648/files/Same%20merger%20times%2C%20different%20histories.pdf?download=1"
+          "url": "https://zenodo.org/records/25251965/files/Same%20merger%20times%2C%20different%20histories.pdf?download=1"
         },
         {
           "label": "Previous version (0.2)",
@@ -83,7 +83,7 @@
       "source": "manual",
       "added": "2026-11-21",
       "program": "fold",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "license": "cc-by-4.0",
       "anchor": "merger-times-and-genealogies",
       "summary": "Four sticky particles can share the same collision times and form different groups. The paper gives the conditional weights of complete merger histories in a finite Gaussian chain and bounds the probability of a prescribed sequence of mergers of labelled cores in common time windows.",
@@ -96,26 +96,27 @@
       },
       "featured": true,
       "scope": "The model is a one-dimensional chain of equally spaced unit masses with independent standard Gaussian initial velocities. Both results condition on full coalescence and the first collision joining particles 1 and 2. The macroscopic bound concerns a fixed ranked planar binary tree on the cores, with the leaves in spatial order. Hitting the time windows is part of the event.",
-      "verification": "The preprint includes proofs of both results and an explicit four-particle calculation. Human specialist review is pending."
+      "verification": "The preprint includes proofs of both results and an explicit four-particle calculation. Human specialist review is pending.",
+      "version_doi": "10.5281/zenodo.25251965"
     },
     {
       "title": "A reachability threshold for random partial orders with a power-law gap kernel",
-      "doi": "10.5281/zenodo.24636842",
+      "doi": "10.5281/zenodo.24333796",
       "type": "preprint",
       "status": "preprint",
-      "venue": "Zenodo · v0.2",
-      "date": "2026-11-28",
+      "venue": "Zenodo · v0.2.1",
+      "date": "2026-12-15",
       "authors": [
         "Oleg Dolgikh"
       ],
       "links": [
         {
           "label": "Zenodo",
-          "url": "https://doi.org/10.5281/zenodo.24636842"
+          "url": "https://doi.org/10.5281/zenodo.24333796"
         },
         {
           "label": "Reader guide",
-          "url": "https://zenodo.org/records/24636842/files/From%20sparse%20connections%20to%20a%20predictable%20order.pdf?download=1"
+          "url": "https://zenodo.org/records/25242451/files/Reader%20guide.pdf?download=1"
         },
         {
           "label": "Previous version (0.1)",
@@ -133,7 +134,7 @@
       "source": "manual",
       "added": "2026-11-18",
       "program": "fold",
-      "version": "0.2",
+      "version": "0.2.1",
       "license": "cc-by-4.0",
       "anchor": "power-law-gap-reachability",
       "summary": "In a directed random graph with gap-dependent edges, a density integral determines the threshold for a path between two fixed times. It also describes the limiting order seen by a sample of fixed size.",
@@ -146,11 +147,12 @@
       },
       "featured": true,
       "scope": "The result covers each fixed nonnegative gap exponent. It gives no uniform estimate near the threshold or as the exponent varies.",
-      "verification": "Mathematical proof included in the deposit. Independent human specialist review pending."
+      "verification": "Mathematical proof included in the deposit. Independent human specialist review pending.",
+      "version_doi": "10.5281/zenodo.25242451"
     },
     {
       "title": "Directed structural drift from finite relaxation in adaptive resistor networks",
-      "doi": "10.5281/zenodo.24637377",
+      "doi": "10.5281/zenodo.24202950",
       "type": "preprint",
       "status": "preprint",
       "venue": "Zenodo · v0.2",
@@ -161,7 +163,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24637377"
+          "url": "https://doi.org/10.5281/zenodo.24202950"
         },
         {
           "label": "Reader guide",
@@ -193,7 +195,8 @@
         "order": 3
       },
       "version": "0.2",
-      "license": "cc-by-4.0"
+      "license": "cc-by-4.0",
+      "version_doi": "10.5281/zenodo.24637377"
     },
     {
       "title": "Coherent-resonant netting: disorder-enhanced selectivity from transient wave-like dynamics on biological connectomes",
@@ -800,7 +803,7 @@
     {
       "id": "sfp-sci006b",
       "title": "Certificates of Joint Training and Learnability Preservation in Resistive Networks",
-      "doi": "10.5281/zenodo.24637396",
+      "doi": "10.5281/zenodo.23080790",
       "type": "preprint",
       "status": "preprint",
       "date": "2026-11-28",
@@ -811,7 +814,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24637396"
+          "url": "https://doi.org/10.5281/zenodo.23080790"
         },
         {
           "label": "Overview",
@@ -841,12 +844,13 @@
         "order": 14
       },
       "venue": "Zenodo · v0.4",
-      "license": "cc-by-4.0"
+      "license": "cc-by-4.0",
+      "version_doi": "10.5281/zenodo.24637396"
     },
     {
       "id": "vcs-core",
       "title": "Structural Safety of Local Physical Learning: Initial-data certificates, topology-changing convergence, and boundary-response stability in resistor networks",
-      "doi": "10.5281/zenodo.24637385",
+      "doi": "10.5281/zenodo.23032194",
       "type": "preprint",
       "status": "preprint",
       "date": "2026-11-28",
@@ -857,7 +861,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24637385"
+          "url": "https://doi.org/10.5281/zenodo.23032194"
         },
         {
           "label": "Overview",
@@ -887,7 +891,8 @@
         "order": 13
       },
       "venue": "Zenodo · v0.3",
-      "license": "cc-by-4.0"
+      "license": "cc-by-4.0",
+      "version_doi": "10.5281/zenodo.24637385"
     },
     {
       "title": "Programming the learning-response matrix in adaptive resistor ladders",
@@ -896,7 +901,7 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24637428",
+      "doi": "10.5281/zenodo.23783970",
       "venue": "Zenodo · v0.2.2",
       "date": "2026-11-28",
       "version": "0.2.2",
@@ -914,7 +919,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24637428"
+          "url": "https://doi.org/10.5281/zenodo.23783970"
         },
         {
           "label": "English reader guide (ResearchGate PDF)",
@@ -927,8 +932,17 @@
         {
           "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.24156125"
+        },
+        {
+          "label": "Visual companion on ResearchGate",
+          "url": "https://www.researchgate.net/publication/417168017"
+        },
+        {
+          "label": "Russian reader guide on ResearchGate",
+          "url": "https://www.researchgate.net/publication/418015257"
         }
-      ]
+      ],
+      "version_doi": "10.5281/zenodo.24637428"
     },
     {
       "title": "Observation-limited access to fast plasticity preparation in adaptive resistor networks",
@@ -937,7 +951,7 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24637443",
+      "doi": "10.5281/zenodo.23882509",
       "venue": "Zenodo · v0.2",
       "date": "2026-11-28",
       "version": "0.2",
@@ -955,7 +969,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24637443"
+          "url": "https://doi.org/10.5281/zenodo.23882509"
         },
         {
           "label": "Reader guide",
@@ -976,8 +990,13 @@
         {
           "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.24156130"
+        },
+        {
+          "label": "Russian reader guide on ResearchGate",
+          "url": "https://www.researchgate.net/publication/417334308"
         }
-      ]
+      ],
+      "version_doi": "10.5281/zenodo.24637443"
     },
     {
       "title": "Work-Induced Specialization and Trade-offs in Future Capabilities of Adaptive Physical Networks",
@@ -986,7 +1005,7 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24637397",
+      "doi": "10.5281/zenodo.24047674",
       "venue": "Zenodo · v0.2",
       "date": "2026-11-28",
       "version": "0.2",
@@ -1003,7 +1022,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24637397"
+          "url": "https://doi.org/10.5281/zenodo.24047674"
         },
         {
           "label": "English reader guide (ResearchGate PDF)",
@@ -1028,7 +1047,8 @@
       ],
       "featured": true,
       "scope": "The theorem assumes a specified material constraint and terminal-state selection rule. It applies at a small fixed task amplitude.",
-      "verification": "Mathematical theorem for the stated network class. Author preprint."
+      "verification": "Mathematical theorem for the stated network class. Author preprint.",
+      "version_doi": "10.5281/zenodo.24637397"
     },
     {
       "title": "Same learning response, different preparation costs in adaptive resistor networks",
@@ -1037,7 +1057,7 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24637434",
+      "doi": "10.5281/zenodo.23863273",
       "venue": "Zenodo · v0.3",
       "date": "2026-11-28",
       "version": "0.3",
@@ -1055,7 +1075,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24637434"
+          "url": "https://doi.org/10.5281/zenodo.23863273"
         },
         {
           "label": "ResearchGate",
@@ -1080,8 +1100,17 @@
         {
           "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.23977239"
+        },
+        {
+          "label": "Visual companion on ResearchGate",
+          "url": "https://www.researchgate.net/publication/417297577"
+        },
+        {
+          "label": "Russian reader guide on ResearchGate",
+          "url": "https://www.researchgate.net/publication/418112315"
         }
-      ]
+      ],
+      "version_doi": "10.5281/zenodo.24637434"
     },
     {
       "title": "The workspace cost of observation-based control of stochastic memories",
@@ -1090,10 +1119,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24637410",
-      "venue": "Zenodo · v0.4",
-      "date": "2026-11-28",
-      "version": "0.4",
+      "doi": "10.5281/zenodo.23477580",
+      "venue": "Zenodo · v0.4.1",
+      "date": "2026-12-15",
+      "version": "0.4.1",
       "license": "cc-by-4.0",
       "anchor": "observation-based-control",
       "program": "physical-learning",
@@ -1107,7 +1136,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24637410"
+          "url": "https://doi.org/10.5281/zenodo.23477580"
         },
         {
           "label": "English reader guide (ResearchGate PDF)",
@@ -1133,7 +1162,8 @@
           "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.24156050"
         }
-      ]
+      ],
+      "version_doi": "10.5281/zenodo.25252100"
     },
     {
       "title": "Resource-preserving normalization and safe probing in resistor networks",
@@ -1142,7 +1172,7 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24637407",
+      "doi": "10.5281/zenodo.23481365",
       "venue": "Zenodo · v0.3",
       "date": "2026-11-28",
       "version": "0.3",
@@ -1159,7 +1189,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24637407"
+          "url": "https://doi.org/10.5281/zenodo.23481365"
         },
         {
           "label": "ResearchGate",
@@ -1172,8 +1202,17 @@
         {
           "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.24156051"
+        },
+        {
+          "label": "Visual companion on ResearchGate",
+          "url": "https://www.researchgate.net/publication/417016717"
+        },
+        {
+          "label": "Russian reader guide on ResearchGate",
+          "url": "https://www.researchgate.net/publication/417966370"
         }
-      ]
+      ],
+      "version_doi": "10.5281/zenodo.24637407"
     },
     {
       "title": "Repeated physical reduction with paid diagnosis in adaptive gradient systems",
@@ -1182,7 +1221,7 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24636905",
+      "doi": "10.5281/zenodo.23919156",
       "venue": "Zenodo · v1.1",
       "date": "2026-11-28",
       "version": "1.1",
@@ -1199,7 +1238,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24636905"
+          "url": "https://doi.org/10.5281/zenodo.23919156"
         },
         {
           "label": "English reader guide (ResearchGate PDF)",
@@ -1225,7 +1264,8 @@
           "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.23919157"
         }
-      ]
+      ],
+      "version_doi": "10.5281/zenodo.24636905"
     },
     {
       "title": "Temporal prediction and the reserve cost of safe memory reconfiguration",
@@ -1234,7 +1274,7 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24637426",
+      "doi": "10.5281/zenodo.23440310",
       "venue": "Zenodo · v2.2",
       "date": "2026-11-28",
       "version": "2.2",
@@ -1251,7 +1291,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24637426"
+          "url": "https://doi.org/10.5281/zenodo.23440310"
         },
         {
           "label": "ResearchGate",
@@ -1264,8 +1304,17 @@
         {
           "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.24155878"
+        },
+        {
+          "label": "Visual companion on ResearchGate",
+          "url": "https://www.researchgate.net/publication/416243422"
+        },
+        {
+          "label": "Russian reader guide on ResearchGate",
+          "url": "https://www.researchgate.net/publication/417299064"
         }
-      ]
+      ],
+      "version_doi": "10.5281/zenodo.24637426"
     },
     {
       "title": "Temporal observability and resource-preserving reductions of stochastic memories",
@@ -1274,10 +1323,10 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24637427",
-      "venue": "Zenodo · v0.6",
-      "date": "2026-11-28",
-      "version": "0.6",
+      "doi": "10.5281/zenodo.23459603",
+      "venue": "Zenodo · v0.6.1",
+      "date": "2026-12-15",
+      "version": "0.6.1",
       "license": "cc-by-4.0",
       "anchor": "temporal-observability",
       "program": "physical-learning",
@@ -1291,7 +1340,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24637427"
+          "url": "https://doi.org/10.5281/zenodo.23459603"
         },
         {
           "label": "English reader guide (ResearchGate PDF)",
@@ -1317,7 +1366,8 @@
           "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.24156019"
         }
-      ]
+      ],
+      "version_doi": "10.5281/zenodo.25252086"
     },
     {
       "title": "When Restoring Function Does Not Restore Learning Dynamics",
@@ -1326,7 +1376,7 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24636930",
+      "doi": "10.5281/zenodo.23600972",
       "venue": "Zenodo · v1.2",
       "date": "2026-11-28",
       "version": "1.2",
@@ -1344,7 +1394,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24636930"
+          "url": "https://doi.org/10.5281/zenodo.23600972"
         },
         {
           "label": "English reader guide (ResearchGate PDF)",
@@ -1357,8 +1407,17 @@
         {
           "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.23603582"
+        },
+        {
+          "label": "Visual companion on ResearchGate",
+          "url": "https://www.researchgate.net/publication/416700095"
+        },
+        {
+          "label": "Russian reader guide on ResearchGate",
+          "url": "https://www.researchgate.net/publication/417949209"
         }
-      ]
+      ],
+      "version_doi": "10.5281/zenodo.24636930"
     },
     {
       "title": "The Cost of Reproducing Learning Trajectories: Sharp Resource Bounds for Adaptive Resistor Networks",
@@ -1367,7 +1426,7 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24637364",
+      "doi": "10.5281/zenodo.23655708",
       "venue": "Zenodo · v0.4",
       "date": "2026-11-28",
       "version": "0.4",
@@ -1385,7 +1444,7 @@
       "links": [
         {
           "label": "Zenodo preprint",
-          "url": "https://doi.org/10.5281/zenodo.24637364"
+          "url": "https://doi.org/10.5281/zenodo.23655708"
         },
         {
           "label": "English reader guide (ResearchGate PDF)",
@@ -1398,8 +1457,17 @@
         {
           "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.24156089"
+        },
+        {
+          "label": "Visual companion on ResearchGate",
+          "url": "https://www.researchgate.net/publication/416826550"
+        },
+        {
+          "label": "Russian reader guide on ResearchGate",
+          "url": "https://www.researchgate.net/publication/417989154"
         }
-      ]
+      ],
+      "version_doi": "10.5281/zenodo.24637364"
     },
     {
       "title": "Connectome-Derived Scalar Control Lowers Downstream Commitment Cost Across Ports and Decision Laws",
@@ -1432,7 +1500,7 @@
       "authors": [
         "Oleg Dolgikh"
       ],
-      "doi": "10.5281/zenodo.24637382",
+      "doi": "10.5281/zenodo.22087106",
       "venue": "Zenodo · v1.1",
       "date": "2026-11-28",
       "version": "1.1",
@@ -1450,7 +1518,7 @@
       "links": [
         {
           "label": "Zenodo technical report",
-          "url": "https://doi.org/10.5281/zenodo.24637382"
+          "url": "https://doi.org/10.5281/zenodo.22087106"
         },
         {
           "label": "ResearchGate",
@@ -1464,7 +1532,8 @@
           "label": "Previous Zenodo version",
           "url": "https://doi.org/10.5281/zenodo.22087107"
         }
-      ]
+      ],
+      "version_doi": "10.5281/zenodo.24637382"
     },
     {
       "title": "Minimum network size for preserving future task costs",
