@@ -388,7 +388,7 @@
     {
       "name": "State and environment",
       "question": "How much of a later process is specified by a local state and how much by its environment?",
-      "entries": 161,
+      "entries": 239,
       "selected": [
         {
           "title": "Sufficiency of a description of acquired form",
@@ -6677,6 +6677,363 @@
           "paper": null,
           "topic": "State and environment",
           "status": "Under review"
+        },
+        {
+          "id": "4e8f06bdc5f80d",
+          "label": "State and environment · open",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Open"
+        },
+        {
+          "id": "a6e16fa73e7b91",
+          "label": "State and environment · open",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Open"
+        },
+        {
+          "id": "1502582a55d6a0",
+          "label": "State and environment · open",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Open"
+        },
+        {
+          "id": "3b66366e20164e",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "a2f8720c2d1b34",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "a22b7e29ceb10d",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "1526e26cf81b40",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "8a29710bf46dce",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "3304f8dc47e8b0",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "4b0aaab1e70cb7",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "3be7d9b1f36dce",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "bdb791cfc4b15c",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "5788d24cff8441",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "64e4e9abb40924",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "ebd2768f824aa9",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "97017df440f4bd",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "29a7aff7ecabd4",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "561d8f3153085b",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "b6ecab5770e2d3",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "47fd2daac682d7",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "1e9306d0992856",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "b717755e03a104",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "6bbbfc5ba921aa",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "578b9bd9b8e4fc",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "912de8fddb251d",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "a572027afa0475",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "ca90e2aa969971",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "9bb9e66e4a5ed8",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "5bb0aa17e7760d",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "b32fcd938770f4",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "7c88171b58f64c",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "fefdd7820630df",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "9b90364bfdb827",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "a34b9d0615eaf6",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "69eb413cb79948",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "c2308e18583b62",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "931bb9dad7dca0",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "a37ba25ec32247",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "05143eafc665a3",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "de0d2b18f3917c",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "8245359edd3373",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "05a9aaf25d0bc5",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "ca227e76965e5d",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "ccff5d9fd23983",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "c722a2ac87df94",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "4668e9fb1d8445",
+          "label": "State and environment · preliminary",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Preliminary"
+        },
+        {
+          "id": "6c855a924c0251",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "d123e1ee0a7246",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "520d275e3e6c9f",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "186464d2d100a9",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "79e34516e48580",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
         }
       ],
       "edges": [
@@ -13728,6 +14085,462 @@
           "4e901e32eeb4a2",
           "25dec9a74cb97b",
           "refines",
+          false
+        ],
+        [
+          "97017df440f4bd",
+          "4e8f06bdc5f80d",
+          "answers",
+          true
+        ],
+        [
+          "29a7aff7ecabd4",
+          "4e8f06bdc5f80d",
+          "answers",
+          true
+        ],
+        [
+          "561d8f3153085b",
+          "4e8f06bdc5f80d",
+          "answers",
+          true
+        ],
+        [
+          "b6ecab5770e2d3",
+          "4e8f06bdc5f80d",
+          "answers",
+          true
+        ],
+        [
+          "47fd2daac682d7",
+          "4e8f06bdc5f80d",
+          "answers",
+          true
+        ],
+        [
+          "1e9306d0992856",
+          "4e8f06bdc5f80d",
+          "answers",
+          true
+        ],
+        [
+          "b717755e03a104",
+          "4e8f06bdc5f80d",
+          "answers",
+          true
+        ],
+        [
+          "6bbbfc5ba921aa",
+          "4e8f06bdc5f80d",
+          "answers",
+          true
+        ],
+        [
+          "578b9bd9b8e4fc",
+          "4e8f06bdc5f80d",
+          "answers",
+          true
+        ],
+        [
+          "912de8fddb251d",
+          "a6e16fa73e7b91",
+          "answers",
+          true
+        ],
+        [
+          "a572027afa0475",
+          "a6e16fa73e7b91",
+          "answers",
+          true
+        ],
+        [
+          "9bb9e66e4a5ed8",
+          "1502582a55d6a0",
+          "answers",
+          true
+        ],
+        [
+          "7c88171b58f64c",
+          "a6e16fa73e7b91",
+          "answers",
+          true
+        ],
+        [
+          "fefdd7820630df",
+          "a6e16fa73e7b91",
+          "answers",
+          true
+        ],
+        [
+          "9b90364bfdb827",
+          "a6e16fa73e7b91",
+          "answers",
+          true
+        ],
+        [
+          "a34b9d0615eaf6",
+          "a6e16fa73e7b91",
+          "answers",
+          true
+        ],
+        [
+          "69eb413cb79948",
+          "a6e16fa73e7b91",
+          "answers",
+          true
+        ],
+        [
+          "c2308e18583b62",
+          "a6e16fa73e7b91",
+          "answers",
+          true
+        ],
+        [
+          "931bb9dad7dca0",
+          "a6e16fa73e7b91",
+          "answers",
+          true
+        ],
+        [
+          "a37ba25ec32247",
+          "a6e16fa73e7b91",
+          "answers",
+          true
+        ],
+        [
+          "05143eafc665a3",
+          "a6e16fa73e7b91",
+          "answers",
+          true
+        ],
+        [
+          "de0d2b18f3917c",
+          "a6e16fa73e7b91",
+          "answers",
+          true
+        ],
+        [
+          "8245359edd3373",
+          "1502582a55d6a0",
+          "answers",
+          true
+        ],
+        [
+          "05a9aaf25d0bc5",
+          "8a29710bf46dce",
+          "narrows",
+          false
+        ],
+        [
+          "ca227e76965e5d",
+          "3be7d9b1f36dce",
+          "narrows",
+          false
+        ],
+        [
+          "ccff5d9fd23983",
+          "bdb791cfc4b15c",
+          "narrows",
+          false
+        ],
+        [
+          "c722a2ac87df94",
+          "64e4e9abb40924",
+          "narrows",
+          false
+        ],
+        [
+          "4668e9fb1d8445",
+          "b717755e03a104",
+          "narrows",
+          false
+        ],
+        [
+          "6c855a924c0251",
+          "578b9bd9b8e4fc",
+          "narrows",
+          false
+        ],
+        [
+          "d123e1ee0a7246",
+          "912de8fddb251d",
+          "narrows",
+          false
+        ],
+        [
+          "520d275e3e6c9f",
+          "a34b9d0615eaf6",
+          "narrows",
+          false
+        ],
+        [
+          "186464d2d100a9",
+          "ca90e2aa969971",
+          "narrows",
+          false
+        ],
+        [
+          "79e34516e48580",
+          "9bb9e66e4a5ed8",
+          "narrows",
+          false
+        ],
+        [
+          "3b66366e20164e",
+          "4e901e32eeb4a2",
+          "builds on",
+          false
+        ],
+        [
+          "3b66366e20164e",
+          "e879e834f3e124",
+          "parallel",
+          true
+        ],
+        [
+          "a2f8720c2d1b34",
+          "3b66366e20164e",
+          "refines",
+          true
+        ],
+        [
+          "a22b7e29ceb10d",
+          "a2f8720c2d1b34",
+          "parallel",
+          true
+        ],
+        [
+          "1526e26cf81b40",
+          "a22b7e29ceb10d",
+          "builds on",
+          false
+        ],
+        [
+          "8a29710bf46dce",
+          "1526e26cf81b40",
+          "refines",
+          true
+        ],
+        [
+          "3304f8dc47e8b0",
+          "8a29710bf46dce",
+          "builds on",
+          false
+        ],
+        [
+          "4b0aaab1e70cb7",
+          "3304f8dc47e8b0",
+          "refines",
+          false
+        ],
+        [
+          "3be7d9b1f36dce",
+          "4e901e32eeb4a2",
+          "parallel",
+          false
+        ],
+        [
+          "bdb791cfc4b15c",
+          "4e901e32eeb4a2",
+          "builds on",
+          false
+        ],
+        [
+          "3be7d9b1f36dce",
+          "bdb791cfc4b15c",
+          "raises question",
+          false
+        ],
+        [
+          "5788d24cff8441",
+          "3b66366e20164e",
+          "builds on",
+          false
+        ],
+        [
+          "5788d24cff8441",
+          "bdb791cfc4b15c",
+          "refines",
+          false
+        ],
+        [
+          "5788d24cff8441",
+          "7476ca50d6488a",
+          "parallel",
+          true
+        ],
+        [
+          "5788d24cff8441",
+          "64e4e9abb40924",
+          "raises question",
+          false
+        ],
+        [
+          "64e4e9abb40924",
+          "bdb791cfc4b15c",
+          "builds on",
+          false
+        ],
+        [
+          "64e4e9abb40924",
+          "ebd2768f824aa9",
+          "raises question",
+          false
+        ],
+        [
+          "ebd2768f824aa9",
+          "4e901e32eeb4a2",
+          "refines",
+          true
+        ],
+        [
+          "ebd2768f824aa9",
+          "97017df440f4bd",
+          "raises question",
+          false
+        ],
+        [
+          "29a7aff7ecabd4",
+          "64e4e9abb40924",
+          "builds on",
+          false
+        ],
+        [
+          "b6ecab5770e2d3",
+          "561d8f3153085b",
+          "refines",
+          false
+        ],
+        [
+          "1e9306d0992856",
+          "47fd2daac682d7",
+          "refines",
+          false
+        ],
+        [
+          "b717755e03a104",
+          "1e9306d0992856",
+          "refines",
+          true
+        ],
+        [
+          "6bbbfc5ba921aa",
+          "b6ecab5770e2d3",
+          "parallel",
+          true
+        ],
+        [
+          "578b9bd9b8e4fc",
+          "912de8fddb251d",
+          "raises question",
+          false
+        ],
+        [
+          "fefdd7820630df",
+          "912de8fddb251d",
+          "refines",
+          false
+        ],
+        [
+          "7c88171b58f64c",
+          "912de8fddb251d",
+          "refines",
+          false
+        ],
+        [
+          "9b90364bfdb827",
+          "912de8fddb251d",
+          "narrows",
+          false
+        ],
+        [
+          "a34b9d0615eaf6",
+          "7c88171b58f64c",
+          "refines",
+          true
+        ],
+        [
+          "a34b9d0615eaf6",
+          "084d3d5887b238",
+          "parallel",
+          true
+        ],
+        [
+          "69eb413cb79948",
+          "fefdd7820630df",
+          "refines",
+          true
+        ],
+        [
+          "c2308e18583b62",
+          "a34b9d0615eaf6",
+          "refines",
+          false
+        ],
+        [
+          "931bb9dad7dca0",
+          "a34b9d0615eaf6",
+          "refines",
+          false
+        ],
+        [
+          "a37ba25ec32247",
+          "a572027afa0475",
+          "refines",
+          false
+        ],
+        [
+          "05143eafc665a3",
+          "a572027afa0475",
+          "narrows",
+          false
+        ],
+        [
+          "ca90e2aa969971",
+          "a572027afa0475",
+          "refines",
+          false
+        ],
+        [
+          "9bb9e66e4a5ed8",
+          "ca90e2aa969971",
+          "refines",
+          true
+        ],
+        [
+          "b32fcd938770f4",
+          "5bb0aa17e7760d",
+          "parallel",
+          false
+        ],
+        [
+          "b32fcd938770f4",
+          "6bbbfc5ba921aa",
+          "parallel",
+          false
+        ],
+        [
+          "9bb9e66e4a5ed8",
+          "74c74837c22f45",
+          "parallel",
+          true
+        ],
+        [
+          "8245359edd3373",
+          "9bb9e66e4a5ed8",
+          "parallel",
+          false
+        ],
+        [
+          "5bb0aa17e7760d",
+          "9bb9e66e4a5ed8",
+          "parallel",
+          true
+        ],
+        [
+          "ca90e2aa969971",
+          "912de8fddb251d",
+          "builds on",
           false
         ]
       ],
