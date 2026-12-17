@@ -388,7 +388,7 @@
     {
       "name": "State and environment",
       "question": "How much of a later process is specified by a local state and how much by its environment?",
-      "entries": 266,
+      "entries": 274,
       "selected": [
         {
           "title": "Sufficiency of a description of acquired form",
@@ -7184,10 +7184,59 @@
         },
         {
           "id": "bdb25e9336be8d",
-          "label": "State and environment · open",
+          "label": "State and environment · under review",
           "paper": null,
           "topic": "State and environment",
-          "status": "Open"
+          "status": "Under review"
+        },
+        {
+          "id": "f296513a1d74a4",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "03973be7de474d",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "30f065f95a26f2",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "2717697f1bab93",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "ac80f27a7fd457",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "a644202164c020",
+          "label": "State and environment · preliminary",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Preliminary"
+        },
+        {
+          "id": "3e3c6c4e14bec6",
+          "label": "State and environment · preliminary",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Preliminary"
         }
       ],
       "edges": [
@@ -14911,6 +14960,36 @@
           "bdb25e9336be8d",
           "9bb9e66e4a5ed8",
           "builds on",
+          false
+        ],
+        [
+          "f296513a1d74a4",
+          "8b1e56e570a436",
+          "builds on",
+          false
+        ],
+        [
+          "f296513a1d74a4",
+          "bdb25e9336be8d",
+          "answers",
+          false
+        ],
+        [
+          "a644202164c020",
+          "f296513a1d74a4",
+          "related",
+          false
+        ],
+        [
+          "a644202164c020",
+          "03973be7de474d",
+          "related",
+          false
+        ],
+        [
+          "3e3c6c4e14bec6",
+          "2717697f1bab93",
+          "related",
           false
         ]
       ],
