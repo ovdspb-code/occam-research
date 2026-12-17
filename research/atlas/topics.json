@@ -388,7 +388,7 @@
     {
       "name": "State and environment",
       "question": "How much of a later process is specified by a local state and how much by its environment?",
-      "entries": 274,
+      "entries": 276,
       "selected": [
         {
           "title": "Sufficiency of a description of acquired form",
@@ -7226,17 +7226,31 @@
         },
         {
           "id": "a644202164c020",
-          "label": "State and environment · preliminary",
+          "label": "State and environment · result",
           "paper": null,
           "topic": "State and environment",
-          "status": "Preliminary"
+          "status": "Result"
         },
         {
           "id": "3e3c6c4e14bec6",
-          "label": "State and environment · preliminary",
+          "label": "State and environment · result",
           "paper": null,
           "topic": "State and environment",
-          "status": "Preliminary"
+          "status": "Result"
+        },
+        {
+          "id": "90337194890f73",
+          "label": "State and environment · limited result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Limited result"
+        },
+        {
+          "id": "ffb8831d162a93",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
         }
       ],
       "edges": [
@@ -14989,6 +15003,12 @@
         [
           "3e3c6c4e14bec6",
           "2717697f1bab93",
+          "related",
+          false
+        ],
+        [
+          "ffb8831d162a93",
+          "90337194890f73",
           "related",
           false
         ]
