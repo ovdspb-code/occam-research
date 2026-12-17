@@ -388,7 +388,7 @@
     {
       "name": "State and environment",
       "question": "How much of a later process is specified by a local state and how much by its environment?",
-      "entries": 252,
+      "entries": 266,
       "selected": [
         {
           "title": "Sufficiency of a description of acquired form",
@@ -7058,10 +7058,10 @@
         },
         {
           "id": "ace90c83c4fce6",
-          "label": "State and environment · open",
+          "label": "State and environment · under review",
           "paper": null,
           "topic": "State and environment",
-          "status": "Open"
+          "status": "Under review"
         },
         {
           "id": "534d4dde5c7f66",
@@ -7104,6 +7104,90 @@
           "paper": null,
           "topic": "State and environment",
           "status": "Preliminary"
+        },
+        {
+          "id": "735153a813c402",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "304e5ea5586356",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "17eb426bee2bb4",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "9072d3ff39e5dd",
+          "label": "State and environment · under review",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Under review"
+        },
+        {
+          "id": "15803bf8f26f9a",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "664ce91ac544c8",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "1f5cebfbffaf75",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "8b1e56e570a436",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "8edc39d20fa3da",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "ba507509bfef02",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "b042a8472270e9",
+          "label": "State and environment · result",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Result"
+        },
+        {
+          "id": "bdb25e9336be8d",
+          "label": "State and environment · open",
+          "paper": null,
+          "topic": "State and environment",
+          "status": "Open"
         }
       ],
       "edges": [
@@ -14756,6 +14840,78 @@
           "f02a0b3d0ad60f",
           "is limited by",
           true
+        ],
+        [
+          "304e5ea5586356",
+          "ace90c83c4fce6",
+          "answers",
+          false
+        ],
+        [
+          "304e5ea5586356",
+          "17eb426bee2bb4",
+          "is limited by",
+          false
+        ],
+        [
+          "9072d3ff39e5dd",
+          "b5da2cf82ed14b",
+          "refines",
+          false
+        ],
+        [
+          "9072d3ff39e5dd",
+          "304e5ea5586356",
+          "builds on",
+          false
+        ],
+        [
+          "15803bf8f26f9a",
+          "9072d3ff39e5dd",
+          "answers",
+          false
+        ],
+        [
+          "664ce91ac544c8",
+          "15803bf8f26f9a",
+          "refines",
+          false
+        ],
+        [
+          "8b1e56e570a436",
+          "1f5cebfbffaf75",
+          "related",
+          false
+        ],
+        [
+          "bdb25e9336be8d",
+          "b5da2cf82ed14b",
+          "refines",
+          false
+        ],
+        [
+          "bdb25e9336be8d",
+          "8b1e56e570a436",
+          "builds on",
+          false
+        ],
+        [
+          "bdb25e9336be8d",
+          "3b66366e20164e",
+          "builds on",
+          false
+        ],
+        [
+          "bdb25e9336be8d",
+          "a22b7e29ceb10d",
+          "builds on",
+          false
+        ],
+        [
+          "bdb25e9336be8d",
+          "9bb9e66e4a5ed8",
+          "builds on",
+          false
         ]
       ],
       "findings": {
