@@ -130,6 +130,21 @@ input[type=range]{width:100%;min-height:38px;accent-color:var(--ice);cursor:poin
  .brand span,#history span,#versus span{display:none}
  #labels span{font-size:11px}
 }
+#back .short{display:none}
+#play.loss .middle{gap:14px}
+#fromStart{min-height:54px;padding-inline:28px;background:#082733eb;color:var(--ice);
+ border:1px solid #84e4d7ac;font-size:18px;font-weight:550}
+@media(max-width:760px){
+ #back .short{display:inline}
+ #back{font-size:14px;gap:4px;padding-inline:3px;min-height:44px}
+ #play.loss .middle{justify-content:flex-start;gap:12px}
+ #play.loss .main,#fromStart{min-width:0;font-size:16px;min-height:48px;padding-inline:15px}
+ #play.loss #replay{width:44px;height:44px}
+}
+@media(max-width:370px){
+ #back i{display:none}
+ #play.loss .main,#fromStart{font-size:15px;padding-inline:12px}
+}
 #analysis{margin-left:7px;color:var(--ice);background:#082733eb;border-color:#84e4d7ac}
 @media(max-width:760px){
  #play .middle:has(#analysis:not([hidden])) #pause{min-width:42px;width:42px;font-size:0;gap:0}
@@ -178,7 +193,7 @@ input[type=range]{width:100%;min-height:38px;accent-color:var(--ice);cursor:poin
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
-<meta name="genesis-version" content="1.1">
+<meta name="genesis-version" content="1.2">
 </head>
 <body>
 <canvas aria-label="Море. Потяни воду рядом с существом, чтобы создать течение."></canvas>
@@ -215,15 +230,17 @@ input[type=range]{width:100%;min-height:38px;accent-color:var(--ice);cursor:poin
     </div>
   </div>
   <div class="bar" id="play" hidden>
-    <div class="side"><button id="back"><i data-icon="undo"></i><span>К течениям</span></button></div>
+    <div class="side"><button id="back" aria-label="Назад к течениям"><i data-icon="undo"></i><span>К течениям</span><span class="short">Назад</span></button></div>
     <div class="side middle">
       <button id="pause" class="main"></button>
+      <button id="change" class="main" hidden>Изменить</button>
+      <button id="fromStart" hidden>Сначала</button>
       <button id="analysis" hidden>Разбор</button>
       <button id="next" class="main" hidden><span>Дальше</span><i data-icon="next"></i></button>
     </div>
     <div class="side right">
       <button id="speed">1×</button>
-      <button id="replay" class="circle" aria-label="Повторить" title="Повторить"><i data-icon="again"></i></button>
+      <button id="replay" class="circle" aria-label="Повторить волну без изменений" title="Повторить волну без изменений"><i data-icon="again"></i></button>
       <button id="playCompare" aria-label="Сравнить ветви" title="Сравнить ветви"><i data-icon="split"></i></button>
     </div>
   </div>
@@ -883,12 +900,16 @@ function refresh(){
     return;
   }
   const first=runs[0],won=done&&first.result===success,multi=runs.length>1;
+  const loss=done&&!won&&!multi&&!level.rule.free;
+  $('play').classList.toggle('loss',loss);
+  $('change').hidden=$('fromStart').hidden=!loss;
+  $('back').hidden=$('speed').hidden=loss;
   $('next').hidden=!won||multi;
-  $('pause').hidden=won&&!multi;
+  $('pause').hidden=loss||(won&&!multi);
   $('pause').innerHTML=done?icon('again')+'Повторить':paused?icon('play')+'Дальше':icon('pause')+'Пауза';
-  $('replay').hidden=done&&$('next').hidden;
+  $('replay').hidden=done&&!loss&&$('next').hidden;
   $('phase').textContent=done?'Волна завершена':paused?'Пауза':'Развёртывание';
-  $('caption').textContent=done?(multi?comparisonText():first.result+(won||level.rule.free?'':' · Попробуй другое течение')):
+  $('caption').textContent=done?(multi?comparisonText():first.result+(loss?'. Нажми «Изменить», чтобы снова двигать существ.':'')):
     multi?'Обе волны стартовали вместе':'Следи за светом, который бежит по нитям';
   if(multi)runs.forEach((r,i)=>{
     const label=$('labels').children[i],v=viewport(i,true);
@@ -932,7 +953,8 @@ function advance(dt){
   }
 }
 $('launch').onclick=()=>launch();
-$('back').onclick=stop;
+$('back').onclick=$('change').onclick=stop;
+$('fromStart').onclick=()=>{runs=null;select(0)};
 $('speed').onclick=()=>{
   rate=rate===1?2:rate===2?.5:1;$('speed').textContent=String(rate).replace('.',',')+'×';
 };
