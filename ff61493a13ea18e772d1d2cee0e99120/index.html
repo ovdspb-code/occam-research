@@ -225,7 +225,11 @@ body.cutting #caption{color:#ffeacb}
  #levelno{display:none}
 }
 
-#play.freeDone{grid-template-columns:1fr auto 1fr}
+#back .modify,#play.freeDone #back span{display:none}
+#play.freeDone #back .modify{display:inline}
+@media(max-width:370px){
+ #play.freeDone #speed{display:none}
+}
 #journal.pending #dot{background:#ffcb83;box-shadow:0 0 7px #ffbc64a0}#syncStatus{color:var(--ice)}
 </style>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -236,7 +240,7 @@ body.cutting #caption{color:#ffeacb}
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
-<meta name="genesis-version" content="1.4">
+<meta name="genesis-version" content="1.5">
 </head>
 <body>
 <canvas aria-label="Море. Потяни воду рядом с существом, чтобы создать течение."></canvas>
@@ -274,7 +278,7 @@ body.cutting #caption{color:#ffeacb}
     </div>
   </div>
   <div class="bar" id="play" hidden>
-    <div class="side"><button id="back" aria-label="Назад к течениям"><i data-icon="undo"></i><span>К течениям</span><span class="short">Назад</span></button></div>
+    <div class="side"><button id="back" aria-label="Назад к течениям"><i data-icon="undo"></i><span>К течениям</span><span class="short">Назад</span><span class="modify">Изменить</span></button></div>
     <div class="side middle">
       <button id="pause" class="main"></button>
       <button id="change" class="main" hidden>Изменить</button>
@@ -421,6 +425,46 @@ function outcome({lit},rule,state){
 // Сравниваем только наблюдаемые времена пробуждения. Состав нитей может отличаться.
 function divergence(a,b){
   return a.lit.reduce((tick,t,i)=>t===b.lit[i]?tick:Math.min(tick,t,b.lit[i]),Infinity);
+}
+
+// У старых записей номер главы — индекс в этом массиве. Новые главы только в конце.
+const originalCount=chapters.length;
+chapters.push(
+  scene('Эхо','Зажги ирис ровно через такт после розы','Один импульс может прийти к ирису заранее. Второй пусти через лишнюю нить. Ирис раскроется, когда дождётся обоих.',[
+    ['sun',133,250],['moon',350,112],['ray',350,388],['shell',655,382],['rose',646,112],['iris',865,250]
+  ],{echo:[4,5]}),
+  scene('Крылья','Зажги обе розы в один такт через ирис','Ирис должен передать свет обеим розам. Подведи к нему две нити от источника и выстрой два одинаковых пути от него к розам. Удали обходные нити.',[
+    ['sun',105,250],['moon',295,106],['ray',295,394],['iris',500,250],
+    ['shell',692,126],['silk',692,374],['rose',884,103],['rose',884,397]
+  ],{wings:3}),
+  scene('Маяки','Зажги ирис и розу в один такт даже при обрыве любой нити','После пуска игра по очереди проверит каждую нить. Если убрать любую одну, цветы всё равно должны раскрыться вместе. Дай каждому цветку запасной путь к источнику.',[
+    ['sun',500,250],['moon',306,100],['ray',306,400],['silk',694,100],['shell',694,400],
+    ['iris',100,250],['rose',900,250]
+  ],{together:true,resilient:true})
+);
+function chapterOutcome(run,rule,state){
+  const result=outcome(run,rule,state);
+  if(result!=='Море расцвело')return result;
+  const {lit}=run;
+  if(rule.echo){
+    const [rose,iris]=rule.echo;
+    if(lit[iris]!==lit[rose]+1)return 'Ирис должен раскрыться на такт позже розы';
+  }
+  if(rule.wings!=null){
+    const roses=rule.lit.filter(i=>i!==rule.wings);
+    const bypass=wave(state,i=>i===rule.wings);
+    if(roses.some(i=>isFinite(bypass.lit[i])))return 'Есть путь к розе в обход ириса';
+    if(lit[roses[0]]!==lit[roses[1]])return 'Розы раскрылись в разное время';
+  }
+  if(rule.resilient){
+    for(const [a,b] of state.links){
+      const test=wave(state,(i,j)=>i===a&&j===b||i===b&&j===a);
+      const lost=rule.lit.find(i=>!isFinite(test.lit[i]));
+      if(lost!=null)return state.cells[lost].type==='iris'?'Ирис гаснет при обрыве нити':'Роза гаснет при обрыве нити';
+      if(new Set(rule.lit.map(i=>test.lit[i])).size!==1)return 'После обрыва цветы сбились с такта';
+    }
+  }
+  return result;
 }
 
 // Палитра и живые формы. Неподвижные детали хранятся на прозрачных слоях.
@@ -815,10 +859,16 @@ soundUI();
 
 const bookKey='genesis.tides.1';
 function blank(){return {level:0,levels:chapters.map(()=>({branches:[[]],id:0,pos:0,won:false,stamps:[]}))}}
+function restoreBook(data){
+  if(!Array.isArray(data?.levels)||![originalCount,chapters.length].includes(data.levels.length)
+    ||!Number.isInteger(data.level)||!data.levels[data.level])throw Error('Неверная история');
+  if(data.levels.length===chapters.length)return data;
+  return {...data,levels:data.levels.concat(blank().levels.slice(data.levels.length))};
+}
 let book=blank(),stored=true,bookReadable=true;
 try{
   const data=JSON.parse(localStorage.getItem(bookKey));
-  if(data?.levels.length===chapters.length)book=data;else if(data)throw Error();
+  if(data)book=restoreBook(data);
 }catch{stored=bookReadable=false}
 let level,log,state,preview,drag,replace=false,compareID;
 function save(){
@@ -887,7 +937,8 @@ dialog.onclick=e=>{if(e.target===dialog&&e.clientX!==0){
   const r=dialog.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
 }};
-$('level').onclick=()=>{
+$('level').onclick=showChapters;
+function showChapters(){
   modal('Главы');
   chapters.forEach((v,i)=>row((v.rule.free?'∞':String(i+1).padStart(2,'0'))+'　'+v.name,
     book.levels[i].won?'Пройдено':v.rule.free?'Свободная игра':'',()=>loadChapter(i),i===book.level));
@@ -1080,15 +1131,18 @@ function refresh(){
   $('play').classList.toggle('loss',loss);
   $('change').hidden=$('fromStart').hidden=!loss;
   $('back').hidden=$('speed').hidden=loss;
-  const freeDone=done&&level.rule.free&&!multi;
+  const freeDone=done&&!!level.rule.free&&!multi;
+  const finale=won&&!multi&&book.level===chapters.length-1;
   $('play').classList.toggle('freeDone',freeDone);
   $('next').hidden=multi||(!won&&!freeDone);
   $('pause').hidden=loss||!$('next').hidden;
-  if(freeDone)$('back').hidden=true;
+  $('next').firstElementChild.textContent=finale?'К главам':'Дальше';
+  $('back').ariaLabel=freeDone?'Изменить':'Назад к течениям';
   $('pause').innerHTML=done?icon('again')+'Повторить':paused?icon('play')+'Дальше':icon('pause')+'Пауза';
   $('replay').hidden=done&&!loss&&$('next').hidden;
   $('phase').textContent=done?'Волна завершена':paused?'Пауза':'Развёртывание';
-  $('caption').textContent=freeDone?'Волна прошла. Нажми «Дальше», чтобы продолжить в этом море.':done?(multi?comparisonText():first.result+(loss?'. Нажми «Изменить», чтобы снова двигать существ.':'')):
+  $('caption').textContent=freeDone?'Волна прошла. Дальше — «'+chapters[book.level+1].name+'».':
+    finale?'Маяки горят вместе при любом обрыве. Финал!':done?(multi?comparisonText():first.result+(loss?'. Нажми «Изменить», чтобы снова двигать существ.':'')):
     multi?'Обе волны стартовали вместе':'Следи за светом, который бежит по нитям';
   if(multi)runs.forEach((r,i)=>{
     const label=$('labels').children[i],v=viewport(i,true);
@@ -1103,7 +1157,7 @@ function launch(other){
   if(other)runs.push({...other,state:reconstruct(log.branches[other.id],other.pos)});
   for(const r of runs){
     if(r.pos===log.branches[r.id].length&&!log.stamps.includes(r.id))log.stamps.push(r.id);
-    r.run=wave(r.state);r.result=outcome(r.run,level.rule,r.state);
+    r.run=wave(r.state);r.result=chapterOutcome(r.run,level.rule,r.state);
   }
   save();restart();
 }
@@ -1141,7 +1195,11 @@ $('fromStart').onclick=()=>{runs=null;select(0)};
 $('speed').onclick=()=>{
   rate=rate===1?2:rate===2?.5:1;$('speed').textContent=String(rate).replace('.',',')+'×';
 };
-$('next').onclick=()=>level.rule.free?stop():loadChapter(book.level+1);
+$('next').onclick=()=>{
+  if(!done||$('next').hidden)return;
+  if(book.level===chapters.length-1)showChapters();
+  else loadChapter(book.level+1);
+};
 $('pause').onclick=pause;
 $('replay').onclick=restart;
 function cancel(){
@@ -1209,9 +1267,14 @@ function startGame(){
 
 // Этот модуль не меняет ни журнал, ни объекты игрового раунда.
 // В JSON такт null означает, что участник так и не проснулся.
-const labRules='GENESIS-1:sha256:3d2ede850f4717f73f45c695f96a20c719835e19f084017c80a3b595c23203d8', labFormat='genesis.probe/1';
+const seaRules='GENESIS-1:sha256:3d2ede850f4717f73f45c695f96a20c719835e19f084017c80a3b595c23203d8';
+const labRules='GENESIS-1:sha256:bc52ee4c0d726091fa03d1f44ebd2f5e8917b9d461db294caaf9cb3b7ff79d3b', labFormat='genesis.probe/1';
 // Версия 1.1–1.2 использовала только векторы. Численный путь для них тот же.
 const oldLabRules='GENESIS-1:sha256:e910cf014b668f2bef3a3a0fa9cd5e2462e8d4f9cc1267ad625c678090aa5362';
+function compatibleRules(rules,chapter){
+  return Number.isInteger(chapter)&&chapter>=0&&chapter<chapters.length&&
+    (rules===labRules||chapter<originalCount&&rules===seaRules);
+}
 function compareMoves(left,right){
   if(left.length!==right.length)return {kind:'pair'};
   let step=null;
@@ -1234,7 +1297,7 @@ function inspectPair(chapter,entries){
       ||!moves.every(m=>validMove(m,scene.cells.length)))throw Error('Неверные ходы');
     const before=moves.reduce(current,origin(scene));
     const baseline=wave(before);
-    return {branch,moves,before,baseline,result:outcome(baseline,scene.rule,before)};
+    return {branch,moves,before,baseline,result:chapterOutcome(baseline,scene.rule,before)};
   });
   const [a,b]=branches;
   return {chapter,branches,relation:compareMoves(a.moves,b.moves),choices:allowedProbes(a.before,b.before)};
@@ -1259,7 +1322,9 @@ function trial(pair,control,prediction='none',attempt=1){
 // Проверяем полное воспроизведение из сохранённых векторов, включая обе трассы.
 // У координат возможна погрешность Math.hypot в разных движках браузера.
 function verifyTrial(data){
-  if(data?.format!==labFormat||![labRules,oldLabRules].includes(data.rules))return false;
+  if(data?.format!==labFormat)return false;
+  const legacy=data.rules===oldLabRules;
+  if(!compatibleRules(legacy?seaRules:data.rules,data.chapter))return false;
   function same(x,y,key){
     if(x===y)return true;
     if((key==='x'||key==='y')&&typeof x==='number'&&typeof y==='number')return Math.abs(x-y)<1e-8;
@@ -1270,9 +1335,10 @@ function verifyTrial(data){
   try{
     const pair=inspectPair(data.chapter,data.branches);
     const check=trial(pair,data.probe,data.forecast.prediction,data.forecast.attemptInDialog);
-    if(data.rules===oldLabRules){
+    check.rules=data.rules;
+    if(legacy){
       if(data.branches.some(r=>r.moves.some(m=>m[0]==='cut')))return false;
-      check.rules=oldLabRules;delete check.cut;
+      delete check.cut;
     }
     return same(data,check);
   }catch{return false}
@@ -1459,13 +1525,13 @@ function updateEntry(item,sources,t,status){
 }
 // Сверка запуска по сохранённому префиксу. Никаких дополнительных помех.
 function verifyRelease(item,history){
-  if(item.rules!==labRules||!['release','compare'].includes(item.kind))return false;
+  if(!compatibleRules(item.rules,item.chapter)||!['release','compare'].includes(item.kind))return false;
   try{
     const chapter=chapters[item.chapter];
     return item.branches.every(ref=>{
       const before=sequence(item,ref,history).reduce(current,origin(chapter));
       const run=wave(before);
-      const r={id:ref.branch-1,pos:ref.pos,run,result:outcome(run,chapter.rule,before)};
+      const r={id:ref.branch-1,pos:ref.pos,run,result:chapterOutcome(run,chapter.rule,before)};
       const value=observed(r,item.elapsedTicks,item.status==='completed');
       return JSON.stringify(value)===JSON.stringify(ref);
     });
@@ -1529,8 +1595,8 @@ async function resumeGame(){
     if(previous){
       deviceId=previous.device;
       if(previous.diary.next>=diary.next){
+        book=restoreBook(previous.book);
         diary=previous.diary;
-        book=previous.book;
         for(const e of diary.entries)if(e.status==='running')e.status='interrupted';
       }
     }
