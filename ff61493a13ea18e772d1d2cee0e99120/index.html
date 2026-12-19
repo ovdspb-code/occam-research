@@ -199,7 +199,10 @@ input[type=range]{width:100%;min-height:38px;accent-color:var(--ice);cursor:poin
 .records article>button{margin-top:9px}
 .records .start{margin-bottom:10px}
 .records article small{margin:2px 0 4px}
-dialog button[data-cut]{font-size:15px;line-height:1.55}
+#syncStatus:empty{display:none}
+body.cutting canvas{cursor:crosshair}
+body.cutting #caption{color:#ffeacb}
+#cancelCut{background:#ffdfb8;box-shadow:0 0 25px #ffba6744,0 0 0 4px #0e1929,0 0 0 5px #ffda9388}
 @media(max-width:760px){
  #tools{margin-top:8px;margin-bottom:-8px}
  #tools .phase{display:none}
@@ -221,6 +224,9 @@ dialog button[data-cut]{font-size:15px;line-height:1.55}
  #level{margin-right:100px}
  #levelno{display:none}
 }
+
+#play.freeDone{grid-template-columns:1fr auto 1fr}
+#journal.pending #dot{background:#ffcb83;box-shadow:0 0 7px #ffbc64a0}#syncStatus{color:var(--ice)}
 </style>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
@@ -230,7 +236,7 @@ dialog button[data-cut]{font-size:15px;line-height:1.55}
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
-<meta name="genesis-version" content="1.3">
+<meta name="genesis-version" content="1.4">
 </head>
 <body>
 <canvas aria-label="Море. Потяни воду рядом с существом, чтобы создать течение."></canvas>
@@ -260,6 +266,7 @@ dialog button[data-cut]{font-size:15px;line-height:1.55}
       <button id="redo" class="circle" aria-label="Вернуть ход" title="На ход вперёд (→)"><i data-icon="redo"></i></button>
       <button id="steps"></button>
     </div>
+    <button class="main" id="cancelCut" hidden><i data-icon="close"></i>Отмена</button>
     <button class="main" id="launch"><i data-icon="release"></i>Отпустить</button>
     <div class="side right">
       <button id="versus" aria-label="Сравнить ветви" title="Сравнить ветви"><i data-icon="split"></i><span>Сравнить</span></button>
@@ -694,11 +701,7 @@ function background(g,t){
   g.restore();
 }
 function thread(g,a,b,t,pulse){
-  const x=b.x-a.x,y=b.y-a.y,len=Math.hypot(x,y)||1;
-  function bead(u,k=0){
-    const m=sin(u*Math.PI)*(sin(t+a.id+u*6)*8+len*.08+k);
-    return [a.x+u*x-m*y/len,a.y+u*y+m*x/len];
-  }
+  const bead=threadCurve(a,b,t),len=distance(a,b);
   for(let k=-1;k<=1;k++){
     g.beginPath();
     for(let i=0;i<=36;i++)g.lineTo(...bead(i/36,k*5));
@@ -742,6 +745,7 @@ function paint(g,state,v,t,run,time,hint,gesture){
     const charge=pulses.filter(p=>p.to===c.id&&time>=p.t+1).length;
     creature(g,c,t,run?time-run.lit[c.id]:-1,charge);
   }
+  if(cutting&&!run)paintCuts(g,state,v.s,t,cutting.first);
   if(hint)guide(g,...hint,t);
   if(gesture){
     const [x,y,dx,dy]=gesture;
@@ -829,11 +833,18 @@ function moves(){return log.branches[log.id]}
 function reconstruct(branch,pos=branch.length){
   return branch.slice(0,pos).reduce(current,origin(level));
 }
-function select(pos,id=log.id){
-  drag=preview=null;replace=false;
+let navigationReady=false;
+function select(pos,id=log.id,sync=true){
+  $('notice').textContent='';
+  cutting=null;drag=preview=null;replace=false;
   if(id!==log.id)compareID=log.id;
   log.id=id;log.pos=clamp(pos,0,moves().length);
-  state=reconstruct(moves(),log.pos);save();refresh();
+  state=reconstruct(moves(),log.pos);save();
+  if(sync){
+    if(navigationReady)addEntry(diary,book.level,'navigate',{status:'completed',branch:log.id+1,pos:log.pos});
+    navigationReady=true;flushJournal();
+  }
+  refresh();
 }
 function edit(m){
   const pos=log.pos,old=moves();
@@ -841,10 +852,10 @@ function edit(m){
     compareID=log.id;
     const branch=old.slice(0,pos).concat([m],replace?old.slice(pos+1):[]);
     log.id=log.branches.push(branch)-1;
-    select(branch.length);
+    select(branch.length,log.id,false);
     notify('Создана ветвь '+(log.id+1)+' · Сравни обе волны');
   }else{
-    old.push(m);select(pos+1);
+    old.push(m);select(pos+1,log.id,false);
   }
   recordEdit(m,pos+1);
 }
@@ -885,7 +896,7 @@ $('help').onclick=()=>{
   modal('Как играть');
   content.innerHTML='<p><b>Ты управляешь прошлым. Будущее складывается само.</b></p>'+
   '<p>Потяни воду у медузы, ската или раковины. Течение подхватит всех рядом. Источник и цветы остаются на месте. Раздели дальний путь на несколько ходов.</p>'+
-  '<p>При сближении рождается нить. Она сохранится, даже когда существа разойдутся. Кнопка «Разорвать» уберёт одну нить. Это отдельный ход, его можно отменить. Для новой встречи сначала разведи пару.</p>'+
+  '<p>При сближении рождается нить. Она сохранится, даже когда существа разойдутся. Нажми «Разорвать» и коснись самой нити или двух связанных существ по очереди. Это отдельный ход, его можно отменить. Для новой встречи сначала разведи пару.</p>'+
   '<p>Нажми «Отпустить». Золотой источник даст один импульс. За такт свет проходит по одной нити. Каждое существо вспыхивает один раз и передаёт свет всем соседям, которые ещё ждут его. Сиреневому цветку нужны два разных соседа.</p>'+
   '<p><b>'+level.name+'</b><br>'+level.tip+'</p>'+
   '<p>В «Истории» выбери прошлый ход и измени течение. Прежняя ветвь сохранится. Сравнить волны можно с одного пуска.</p>'+
@@ -928,6 +939,100 @@ $('versus').onclick=$('playCompare').onclick=versus;
 $('undo').onclick=()=>select(log.pos-1);
 $('redo').onclick=()=>select(log.pos+1);
 
+// Общая геометрия для рисунка и выбора пальцем. Перенос в координаты моря
+// выполняется в world(), допуски для пальца задаются в экранных пикселях.
+let cutting=null;
+function threadCurve(a,b,t){
+  const x=b.x-a.x,y=b.y-a.y,len=Math.hypot(x,y)||1;
+  return (u,k=0)=>{
+    const m=Math.sin(u*Math.PI)*(Math.sin(t+a.id+u*6)*8+len*.08+k);
+    return [a.x+u*x-m*y/len,a.y+u*y+m*x/len];
+  };
+}
+function touchDistance(p,curve){
+  let [x,y]=curve(0),best=Infinity;
+  for(let j=1;j<=36;j++){
+    const [u,v]=curve(j/36);
+    const dx=u-x,dy=v-y;
+    const m=clamp(((p.x-x)*dx+(p.y-y)*dy)/(dx*dx+dy*dy||1));
+    best=Math.min(best,Math.hypot(p.x-x-dx*m,p.y-y-dy*m));
+    x=u;y=v;
+  }
+  return best;
+}
+function cutAt({cells,links},p,scale,time,first){
+  const active=links.filter(edge=>first==null||edge.includes(first));
+  const nearest=cells.reduce((best,c)=>distance(p,best)<distance(p,c)?best:c);
+  const d=distance(p,nearest),id=nearest.id;
+  // Даже у короткой нити оставляем место для прямого нажатия между соседями.
+  const bodyRadius=Math.min(water.separation*.41,Math.max(nearest.size*.77,21/scale));
+  if(d*scale>15&&first==null){
+    const marks=active.filter(([a,b])=>{
+      const [x,y]=threadCurve(cells[a],cells[b],time)(.5);
+      return Math.hypot(p.x-x,p.y-y)*scale<12;
+    });
+    if(marks.length===1)return {edge:marks[0]};
+  }
+  if(d<=bodyRadius){
+    if(first===id)return {first:null};
+    if(first==null)return links.some(e=>e.includes(id))?{first:id}:{error:'У этого существа пока нет нитей'};
+    const edge=active.find(e=>e.includes(id));
+    return edge?{edge}:{error:'Эта пара не связана. Выбери подсвеченного соседа.'};
+  }
+  const hits=active.map(([a,b])=>{
+    const curve=threadCurve(cells[a],cells[b],time);
+    return {edge:[a,b],gap:touchDistance(p,curve)*scale};
+  }).filter(h=>h.gap<=19).sort((a,b)=>a.gap-b.gap);
+  if(hits.length>1&&hits[1].gap-hits[0].gap<4)
+    return {error:'Здесь нити рядом. Коснись двух существ по очереди.'};
+  return hits[0]||{error:'Коснись нити или двух связанных существ по очереди.'};
+}
+function cutHint(){
+  if(cutting.first==null)return 'Коснись нити или двух связанных существ по очереди.';
+  return 'Первый участник — '+namesFor(state.cells)[cutting.first].toLowerCase()+'. Коснись подсвеченного соседа.';
+}
+function cancelCut(){
+  cutting=null;cancel();refresh();
+}
+function pickCut(p){
+  const hit=cutAt(state,p,viewport(0,false).s,clock,cutting.first);
+  if(hit.error){notify(hit.error);return}
+  $('notice').textContent='';
+  if(hit.edge){
+    cutting=null;
+    edit(['cut',...hit.edge]);pluck(0,.04);
+    notify('Нить разорвана · Можно отменить ход');
+  }else{
+    cutting.first=hit.first;
+    refresh();
+  }
+}
+function paintCuts(g,{cells,links},scale,t,first){
+  const active=links.filter(e=>first==null||e.includes(first));
+  const ends=new Set(active.flat());
+  g.save();
+  g.lineCap='round';
+  for(const [a,b] of active){
+    const curve=threadCurve(cells[a],cells[b],t);
+    const radius=Math.min(.39,Math.max(28,15/scale)/distance(cells[a],cells[b]));
+    g.beginPath();
+    for(let i=0;i<=36;i++)g.lineTo(...curve(radius+(1-2*radius)*i/36));
+    stroke(g,'#081622ac',5/scale);stroke(g,first==null?'#ffc68b':'#ffe99a',2.4/scale);
+    const [x,y]=curve(.5);
+    point(g,x,y,5.7/scale,'#2d2532');point(g,x,y,3.8/scale,'#ffe5ae');
+  }
+  for(const c of cells){
+    if(!ends.has(c.id))continue;
+    const selected=c.id===first;
+    g.beginPath();
+    const r=Math.min(c.size,56)+(selected?6:2)*Math.sin(t*3);
+    g.arc(c.x,c.y,r,0,Math.PI*2);
+    stroke(g,selected?'#fffbd9':first==null?'#ffd3a488':'#ffce87', (selected?3:1.4)/scale);
+    if(selected)mist(g,c.x,c.y,r,'#fff4be',.42);
+  }
+  g.restore();
+}
+
 let runs=null,paused=false,done=false,elapsed=0,clock=0,rate=1,previous=0;
 const success='Море расцвело';
 function tutorial(){
@@ -948,7 +1053,11 @@ function comparisonText(){
   return isFinite(tick)?'Пробуждения разошлись на такте '+tick:'Пробуждения совпали';
 }
 function refresh(){
-  $('cut').hidden=!!runs||!state.links.length;
+  if(runs||!state.links.length)cutting=null;
+  document.body.classList.toggle('cutting',!!cutting);
+  $('cancelCut').hidden=!cutting;
+  $('launch').hidden=!!cutting;
+  $('cut').hidden=!!runs||!!cutting||!state.links.length;
   journalStatus();
   document.body.classList.toggle('running',!!runs);
   $('analysis').hidden=!(done&&runs?.length===2);
@@ -961,7 +1070,7 @@ function refresh(){
     $('redo').disabled=log.pos===moves().length;
     $('steps').textContent='Ход '+log.pos;
     $('phase').textContent='Становление'+(log.branches.length>1?' · Ветвь '+(log.id+1):'');
-    $('caption').textContent=replace?'Замени ход '+(log.pos+1)+'. Следующие ходы повторятся.':
+    $('caption').textContent=cutting?cutHint():replace?'Замени ход '+(log.pos+1)+'. Следующие ходы повторятся.':
       state.waitingForSeparation?.length?'Для новой нити сначала разведи пару, затем сблизь её снова.':
       tutorial()?.msg||(!log.pos?level.tip.split('. ')[0]+'.':'Встречи оставляют нити. Пора отпустить?');
     return;
@@ -971,12 +1080,15 @@ function refresh(){
   $('play').classList.toggle('loss',loss);
   $('change').hidden=$('fromStart').hidden=!loss;
   $('back').hidden=$('speed').hidden=loss;
-  $('next').hidden=!won||multi;
-  $('pause').hidden=loss||(won&&!multi);
+  const freeDone=done&&level.rule.free&&!multi;
+  $('play').classList.toggle('freeDone',freeDone);
+  $('next').hidden=multi||(!won&&!freeDone);
+  $('pause').hidden=loss||!$('next').hidden;
+  if(freeDone)$('back').hidden=true;
   $('pause').innerHTML=done?icon('again')+'Повторить':paused?icon('play')+'Дальше':icon('pause')+'Пауза';
   $('replay').hidden=done&&!loss&&$('next').hidden;
   $('phase').textContent=done?'Волна завершена':paused?'Пауза':'Развёртывание';
-  $('caption').textContent=done?(multi?comparisonText():first.result+(loss?'. Нажми «Изменить», чтобы снова двигать существ.':'')):
+  $('caption').textContent=freeDone?'Волна прошла. Нажми «Дальше», чтобы продолжить в этом море.':done?(multi?comparisonText():first.result+(loss?'. Нажми «Изменить», чтобы снова двигать существ.':'')):
     multi?'Обе волны стартовали вместе':'Следи за светом, который бежит по нитям';
   if(multi)runs.forEach((r,i)=>{
     const label=$('labels').children[i],v=viewport(i,true);
@@ -1015,10 +1127,11 @@ function advance(dt){
     for(const i of notes)pluck(i,.09/Math.sqrt(notes.size));
   }
   if(runs.every(r=>elapsed>=r.run.duration)){
-    done=true;finishEntry('completed');
+    done=true;
     if(runs.some(r=>r.result===success)){
       log.won=true;save();pluck(2,.05);pluck(5,.04);
     }
+    finishEntry('completed');
     refresh();
   }
 }
@@ -1028,19 +1141,19 @@ $('fromStart').onclick=()=>{runs=null;select(0)};
 $('speed').onclick=()=>{
   rate=rate===1?2:rate===2?.5:1;$('speed').textContent=String(rate).replace('.',',')+'×';
 };
-$('next').onclick=()=>loadChapter(book.level+1);
+$('next').onclick=()=>level.rule.free?stop():loadChapter(book.level+1);
 $('pause').onclick=pause;
 $('replay').onclick=restart;
 function cancel(){
   drag=preview=null;
 }
 canvas.onpointerdown=e=>{
-  if(runs||drag||e.button!==0||dialog.open)return;
+  if(!state||runs||drag||e.button!==0||dialog.open)return;
   canvas.setPointerCapture(e.pointerId);
-  drag={...world(e),pointer:e.pointerId};
+  drag={...world(e),pointer:e.pointerId,cutting:!!cutting};
 };
 function aim(e){
-  if(e.pointerId!==drag?.pointer)return;
+  if(e.pointerId!==drag?.pointer||drag.cutting)return;
   const p=world(e);
   drag.move=[drag.x,drag.y,p.x-drag.x,p.y-drag.y].map(n=>Math.round(n*100)/100);
   preview=current(state,drag.move);
@@ -1048,6 +1161,11 @@ function aim(e){
 canvas.onpointermove=aim;
 canvas.onpointerup=e=>{
   if(e.pointerId!==drag?.pointer)return;
+  if(drag.cutting){
+    cancel();
+    if(cutting)pickCut(world(e));
+    return;
+  }
   aim(e);
   const moved=preview.cells.some((c,i)=>distance(c,state.cells[i])>=4);
   const count=preview.links.length-state.links.length,m=drag.move;
@@ -1057,7 +1175,10 @@ canvas.onpointerup=e=>{
 };
 canvas.onpointercancel=canvas.onlostpointercapture=cancel;
 window.onkeydown=e=>{
+  if(!state)return;
   if(dialog.open||e.repeat||e.metaKey||e.ctrlKey||e.altKey||drag)return;
+  if(cutting&&e.key==='Escape'){cancelCut();return}
+  if(cutting&&e.key===' '){e.preventDefault();return}
   if(e.key==='Escape')stop();
   if(e.key===' '){
     e.preventDefault();runs?pause():launch();
@@ -1065,7 +1186,7 @@ window.onkeydown=e=>{
   if(!runs&&e.key==='ArrowLeft')select(log.pos-1);
   if(!runs&&e.key==='ArrowRight')select(log.pos+1);
 };
-window.onresize=()=>{cancel();fit();refresh()};
+window.onresize=()=>{if(state){cancel();fit();refresh()}};
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&runs&&!done){paused=true;refresh()}
 });
@@ -1077,7 +1198,7 @@ function frame(now){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   background(ctx,clock);
   if(runs)runs.forEach((r,i)=>paint(ctx,r.state,viewport(i,runs.length>1),clock,r.run,elapsed));
-  else paint(ctx,preview||state,viewport(0,false),clock,null,0,!drag&&tutorial()?.pair,drag?.move);
+  else paint(ctx,preview||state,viewport(0,false),clock,null,0,!cutting&&!drag&&tutorial()?.pair,drag?.move);
   requestAnimationFrame(frame);
 }
 function startGame(){
@@ -1291,7 +1412,7 @@ function openLab(){
     saveProbe(record);
     $('reading').innerHTML=labReport(record)+observations(record);
     $('keep').hidden=false;
-    $('saveStatus').textContent=writable?'Проба записана в журнал на устройстве.':'Нет места или запись недоступна. Скачай JSON.';
+    $('saveStatus').textContent=(writable||localDb)?'Проба добавлена в журнал.':archiveStatus();
     $('prediction').value='none';
     $('tryBoth').textContent='Повторить пробу';
     dialog.scrollTop=0;
@@ -1303,19 +1424,11 @@ $('analysis').onclick=openLab;
 
 // Последовательности ходов уже хранятся в книге. Ветви только дополняются.
 // Ссылка (chapter, branch, pos) всегда обозначает неизменный префикс.
-const journalKey='genesis.journal.1',limitsLog={entries:240,characters:480000};
+const journalKey='genesis.journal.1';
 function emptyJournal(){return {next:1,removed:0,entries:[]}}
-function boundLog(data,limits=limitsLog){
-  let bytes=JSON.stringify(data).length;
-  while(data.entries.length>1&&(data.entries.length>limits.entries||bytes>limits.characters)){
-    bytes-=JSON.stringify(data.entries.shift()).length;
-    data.removed++;
-  }
-}
 function addEntry(data,chapter,kind,fields){
   const item={id:data.next++,chapter,kind,at:new Date().toISOString(),rules:labRules,...fields};
   data.entries.push(item);
-  boundLog(data);
   return item;
 }
 function sequence(item,ref,history){
@@ -1368,6 +1481,149 @@ function exportHistory(data,history,legacy){
   };
 }
 
+// Only the hosted game writes to the archive. No cookies, account or read endpoint.
+const archiveConfig={"origin": "https://occam.world", "scope": "/ff61493a13ea18e772d1d2cee0e99120/", "chunk": 8192, "batch": 6, "delay_ms": 320, "retry_ms": 4000, "timeout_ms": 18000, "url": "https://stable.occam.world/genesis/9b579831ddcc52a234264128c6bbf74e2852/store"};
+const hosted=location.origin===archiveConfig.origin&&location.pathname.startsWith(archiveConfig.scope);
+const journalDevice='genesis.device.1';
+const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+let deviceId=newId(),localDb=null,archiveRevision=0,committedRevision=0,pending=0,sending=false,retry=0;
+try{
+  const saved=localStorage.getItem(journalDevice);
+  if(/^[a-f0-9]{32}$/.test(saved))deviceId=saved;
+  else localStorage.setItem(journalDevice,deviceId);
+}catch{}
+const syncedParts=new Set();
+let delivery='idle',syncedCount=0;
+function archiveStatus(){
+  if(!hosted)return 'Локальная копия. Отправка на сервер доступна в игре на сайте.';
+  if(delivery==='done')return 'На сервере сохранено событий — '+syncedCount+'.';
+  if(delivery==='idle')return 'Новые события сохраняются на сервере автоматически.';
+  if(delivery==='offline'||!navigator.onLine)return 'Без сети. Записи отправятся автоматически, когда игра будет открыта с интернетом.';
+  if(delivery==='wait')return 'Сервер пока не подтвердил запись. Повторим автоматически.';
+  return 'Сохраняю на сервере…';
+}
+function setDelivery(value){
+  delivery=value;
+  const out=$('syncStatus');
+  if(out)out.textContent=archiveStatus();
+  $('journal').classList.toggle('pending',hosted&&['offline','wait','sync'].includes(value));
+  $('journal').title=archiveStatus();
+}
+function localJournal(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open('genesis.history.1',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('state');
+    req.onerror=req.onblocked=()=>reject(Error('storage'));
+    req.onsuccess=()=>{
+      const db=req.result;
+      const read=db.transaction('state').objectStore('state').get('game');
+      read.onerror=()=>reject(Error('storage'));
+      read.onsuccess=()=>{localDb=db;resolve(read.result)};
+    };
+  });
+}
+async function resumeGame(){
+  document.body.inert=true;
+  try{
+    const previous=await localJournal();
+    if(previous){
+      deviceId=previous.device;
+      if(previous.diary.next>=diary.next){
+        diary=previous.diary;
+        book=previous.book;
+        for(const e of diary.entries)if(e.status==='running')e.status='interrupted';
+      }
+    }
+  }catch{}
+  startGame();
+  document.body.inert=false;
+}
+function checkpoint(revision){
+  if(!localDb)return;
+  try{
+    const tx=localDb.transaction('state','readwrite');
+    tx.objectStore('state').put({diary,book,device:deviceId},'game');
+    tx.oncomplete=()=>{committedRevision=revision;journalStatus()};
+    tx.onabort=()=>journalStatus();
+  }catch{}
+}
+function queueArchive(data,history){
+  archiveRevision++;
+  checkpoint(archiveRevision);
+  if(!hosted)return;
+  if(!data.entries.length&&!history.levels.some(l=>l.branches.some(b=>b.length))&&!readLegacy().length)return;
+  setDelivery(navigator.onLine?'sync':'offline');
+  if(!sending&&!pending)ensureDelivery(archiveConfig.delay_ms);
+}
+function readLegacy(){try{return readTray()}catch{return []}}
+function ensureDelivery(ms){
+  clearTimeout(pending);pending=0;
+  if(!hosted||sending||delivery==='idle'||delivery==='done')return;
+  if(!navigator.onLine){setDelivery('offline');return}
+  pending=setTimeout(uploadJournal,ms);
+}
+const bytes=new TextEncoder();
+async function fingerprint(s){
+  const hash=await crypto.subtle.digest('SHA-256',bytes.encode(s));
+  return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function sendParts(packet){
+  const body=JSON.stringify({...packet,device:deviceId});
+  const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),archiveConfig.timeout_ms);
+  try{
+    const r=await fetch(archiveConfig.url,{method:'POST',credentials:'omit',cache:'no-store',
+      redirect:'error',referrerPolicy:'no-referrer',signal:abort.signal,keepalive:bytes.encode(body).length<60000,
+      headers:{'Content-Type':'application/json'},body});
+    if(!r.ok)throw Error('delivery');
+    const reply=await r.json();
+    if(reply.resend)syncedParts.clear();
+    if(!reply.ok)throw Error('pending');
+    if(packet.snapshot&&reply.receipt!==await fingerprint(packet.snapshot.join('')))throw Error('receipt');
+    for(const [h] of packet.parts)syncedParts.add(h);
+  }finally{clearTimeout(timeout)}
+}
+// Keep the three streams separate: older blocks of events never move when the book grows.
+function snapshotBlocks(){
+  const {entries,book:history,removed,...meta}=exportHistory(diary,book,readLegacy());
+  const blocks=[];
+  for(const s of ['{"entries":'+JSON.stringify(entries),',"book":'+JSON.stringify(history),
+    ',"removed":'+removed+','+JSON.stringify(meta).slice(1)]){
+    for(let i=0;i<s.length;){
+      let end=Math.min(i+archiveConfig.chunk,s.length);
+      if(end<s.length&&/[\uD800-\uDBFF]/.test(s[end-1]))end--;
+      blocks.push(s.slice(i,end));i=end;
+    }
+  }
+  return blocks;
+}
+async function uploadJournal(){
+  pending=0;if(sending)return;
+  sending=true;
+  const rev=archiveRevision,count=diary.entries.length;
+  try{
+    const blocks=snapshotBlocks();
+    const snapshot=await Promise.all(blocks.map(fingerprint));
+    const delta=blocks.map((b,i)=>[snapshot[i],b]).filter(([h])=>!syncedParts.has(h));
+    while(delta.length>archiveConfig.batch)await sendParts({parts:delta.splice(0,archiveConfig.batch)});
+    await sendParts({parts:delta,snapshot,count});
+    syncedParts.clear();for(const h of snapshot)syncedParts.add(h);
+    syncedCount=count;retry=0;
+    setDelivery(rev===archiveRevision?'done':'sync');
+  }catch{
+    retry=Math.min(retry+1,5);
+    setDelivery(navigator.onLine?'wait':'offline');
+  }finally{
+    sending=false;
+    ensureDelivery(retry?archiveConfig.retry_ms*2**(retry-1):archiveConfig.delay_ms);
+  }
+}
+window.addEventListener('online',()=>ensureDelivery(0));
+window.addEventListener('pageshow',()=>ensureDelivery(0));
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)ensureDelivery(0);
+  else if(pending&&!sending){clearTimeout(pending);uploadJournal()}
+});
+
 let diary=emptyJournal(),activeEntry=null,lastComparison=null,journalReady=true,writable=true;
 try{
   const loaded=JSON.parse(localStorage.getItem(journalKey));
@@ -1378,21 +1634,21 @@ try{
   }
 }catch{journalReady=writable=false}
 function journalStatus(){
-  const error=!stored||!writable;
+  const error=(!stored||!writable)&&(!localDb||committedRevision!==archiveRevision);
   $('journal').classList.toggle('unsaved',error);
-  $('journal').title=error?'Запись только до закрытия страницы':'Автоматическая запись на устройстве';
+  $('journal').title=error?'Проверь сохранение в журнале':archiveStatus();
   $('journal').lastChild.textContent=error?'Журнал !':'Журнал';
 }
 function flushJournal(){
-  boundLog(diary);
   const before=writable;
   writable=stored&&journalReady;
   if(writable){
     try{localStorage.setItem(journalKey,JSON.stringify(diary))}
     catch{writable=false}
   }
+  queueArchive(diary,book);
   journalStatus();
-  if(before&&!writable)notify('Журнал не сохранён. Скачай JSON до закрытия страницы.');
+  if(before&&!writable&&!localDb)notify('Журнал не сохранён. Скачай JSON до закрытия страницы.');
 }
 function recordEdit(move,step){
   addEntry(diary,book.level,move[0]==='cut'?'cut':'current',{
@@ -1419,32 +1675,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden)finishEntry('running');
 });
 window.addEventListener('pagehide',e=>finishEntry(e.persisted?'running':'interrupted'));
-function openCuts(){
-  if(runs||!state.links.length)return;
-  const names=namesFor(state.cells);
-  modal('Какую нить разорвать?');
-  content.innerHTML='<p>Выбери пару. Разрыв останется в истории, его можно отменить. Чтобы нить появилась снова, разведи пару и сблизь её заново.</p>';
-  function badge(i){
-    const c=state.cells[i],twin=state.cells.find(o=>o!==c&&kindNames[o.type]===kindNames[c.type]);
-    let where='';
-    if(twin){
-      const dx=c.x-twin.x,dy=c.y-twin.y;
-      const [x,y]=viewport(0,false).vertical?[-dy,dx]:[dx,dy];
-      where=' ('+(Math.abs(x)>Math.abs(y)?(x<0?'слева':'справа'):(y<0?'выше':'ниже'))+')';
-    }
-    return '<span style="color:'+c.color+'">●</span> '+names[i]+where;
-  }
-  for(const [a,b] of state.links){
-    row(badge(a)+'　↔　'+badge(b),icon('cut'),()=>{
-      edit(['cut',a,b]);pluck(0,.04);
-      notify('Нить разорвана · Можно отменить ход');
-    });
-    content.lastChild.dataset.cut=a+'-'+b;
-  }
-  row('Отмена','',()=>{});content.lastChild.id='cancelCut';
-}
-$('cut').onclick=openCuts;
-const actions={current:'Течение',cut:'Разрыв',compare:'Сравнение',release:'Пуск',probe:'Проба'};
+const actions={navigate:'Переход',current:'Течение',cut:'Разрыв',compare:'Сравнение',release:'Пуск',probe:'Проба'};
 const states={completed:'Завершено',cancelled:'Отменено',running:'В процессе',interrupted:'Прервано'};
 function describeItem(item,box){
   const chapter=chapters[item.chapter],names=namesFor(chapter.cells);
@@ -1454,6 +1685,7 @@ function describeItem(item,box){
   date.textContent=new Date(item.at).toLocaleString('ru-RU')+' · '+states[item.status];
   box.append(title,date,info);
   const where=r=>'Ветвь '+r.branch+' · ход '+r.pos;
+  if(item.kind==='navigate'){info.textContent=where(item);return}
   if(item.move){
     const m=item.move;
     info.textContent=where(item)+(item.step!==item.pos?' · изменён ход '+item.step:'')+
@@ -1487,11 +1719,11 @@ function openJournal(){
   modal('Журнал');
   finishEntry('running');
   const box=document.createElement('div');box.className='lab records';content.append(box);
-  const text=writable&&stored?'Запись на устройстве включена.':'Сохранение недоступно или кончилось место. Скачай JSON до закрытия страницы.';
-  box.innerHTML='<b>'+text+'</b><p>Ходы, разрывы, пуски и выбранные пробы попадают в журнал автоматически. Ничего не отправляется. Очистка данных браузера удалит журнал.</p>'+
-    '<button id="exportLog" class="start">Скачать журнал JSON</button>'+
-    '<small>Список содержит до '+limitsLog.entries+' последних событий. При заполнении старые записи уступают место новым. Ветви и прогресс хранятся отдельно. В файл входят все сохранённые ходы.</small>';
-  if(Number.isSafeInteger(diary.removed)&&diary.removed)box.insertAdjacentHTML('beforeend','<small>Ранних записей вне списка · '+diary.removed+'</small>');
+  const text=(writable&&stored)||(localDb&&archiveRevision===committedRevision)?'Запись на устройстве включена.':'Сохранение недоступно или кончилось место. Скачай JSON до закрытия страницы.';
+  box.innerHTML='<b>'+text+'</b><p>Ходы, переходы по ветвям, пуски и пробы записываются автоматически.</p>'+
+    '<p id="syncStatus" role="status"></p><button id="exportLog" class="start">Скачать журнал JSON</button>';
+  $('syncStatus').textContent=archiveStatus();
+  if(diary.removed)box.insertAdjacentHTML('beforeend','<small>В старой версии выбыло событий — '+diary.removed+'. Сохранившиеся ветви включены.</small>');
   $('exportLog').onclick=()=>{
     let legacy=[];
     try{legacy=readTray()}catch{}
@@ -1514,7 +1746,13 @@ function openJournal(){
   storedList(box);
 }
 $('journal').onclick=openJournal;
-startGame();
+$('cut').onclick=()=>{
+  if(runs||!state.links.length||drag)return;
+  $('notice').textContent='';
+  cutting={first:null};refresh();
+};
+$('cancelCut').onclick=cancelCut;
+resumeGame();
 
 </script>
 <script>
