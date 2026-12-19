@@ -1,0 +1,14 @@
+{
+  "name": "Генезис",
+  "short_name": "Генезис",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#041322",
+  "theme_color": "#041322",
+  "icons": [
+    {"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

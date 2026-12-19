@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=auto">
+<meta name="theme-color" content="#041322">
+<title>Генезис · Ты управляешь прошлым</title>
+<style>:root{
+ --paper:#efffff;--ice:#97f4ef;--muted:#a0bbcb;--line:#b7e5ff45;--panel:#071829eb;
+ --margin:clamp(20px,3.8vw,72px);color-scheme:dark;
+ font: 16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ background:#041322;color:var(--paper)
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+body.running canvas{cursor:default}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#010916b0,transparent 23%,transparent 69%,#02091ad1)}
+button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ color:inherit;font:inherit;letter-spacing:.025em;background:none;border:1px solid transparent;
+ border-radius:60px;cursor:pointer;padding:9px 13px;transition:background .22s,color .22s,border .22s;
+ min-height:42px;-webkit-tap-highlight-color:transparent;white-space:nowrap;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+button:disabled{opacity:.34;cursor:default}
+button:not(:disabled):active{transform:scale(.97)}
+@media(hover:hover){
+ button:not(:disabled):hover{background:#83dfec18;border-color:#a1e2e75a}
+ .main:not(:disabled):hover{background:#cefff7;box-shadow:0 0 45px #45fff68c}
+}
+i{display:inline-flex}
+svg{width:21px;height:21px;flex-shrink:0}
+header,footer{position:fixed;left:var(--margin);right:var(--margin);z-index:2;pointer-events:none;text-shadow:0 2px 6px #001427}
+header{top:max(25px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center}
+button{pointer-events:auto}
+.brand,.icons,.side,.head{display:flex;align-items:center;gap:12px}
+.brand{font:22px Georgia,"Times New Roman",serif;text-transform:uppercase;letter-spacing:.29em}
+.brand svg{height:40px;width:40px;color:var(--ice)}
+.circle{padding:0;width:43px;height:43px;min-height:43px;border-color:var(--line);background:#0513254a}
+.chapter{position:absolute;left:50%;top:-5px;transform:translateX(-50%);text-align:center}
+#level{font-size:14px;letter-spacing:.13em;text-transform:uppercase;font-weight:550;gap:13px}
+#levelno{color:var(--ice);font-size:13px;letter-spacing:.12em}
+#level svg{width:16px}
+#objective{font:clamp(20px,2vw,30px)/1.16 Georgia,serif;width:max-content;max-width:65vw;letter-spacing:.012em}
+footer{bottom:max(19px,env(safe-area-inset-bottom))}
+#caption{text-align:center;font-size:17px;margin:0 auto 20px;max-width:96%;font-weight:430;letter-spacing:.014em}
+.bar{display:grid;align-items:center;grid-template-columns:1fr auto 1fr}
+.side{gap:7px;font-size:15px}
+.right{justify-content:flex-end}
+.right button{padding-inline:9px}
+.right svg{color:var(--ice)}
+#steps{color:var(--muted);font-size:14px}
+.main{min-height:55px;min-width:214px;padding:12px 30px;background:linear-gradient(120deg,#cffff5,#86eee3);
+ box-shadow:inset 0 1px 5px white,0 0 30px #43ffdf44,0 0 0 4px #062335bc,0 0 0 5px #8df9f657;
+ color:#063039;font-size:18px;font-weight:600;letter-spacing:.04em}
+.main svg{width:26px;height:26px}
+.phase{display:flex;gap:11px;justify-content:center;align-items:center;font-size:10px;
+ color:#abc4cd;letter-spacing:.26em;text-transform:uppercase;margin-top:18px}
+.phase:before,.phase:after{content:"";height:1px;background:var(--line);width:29px}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:1}
+#labels span{position:absolute;text-align:center;transform:translateX(-50%);color:var(--ice);width:max-content;max-width:92vw;
+ font-size:14px;background:#0117308c;padding:4px 11px;border-radius:20px}
+#notice{position:fixed;z-index:3;top:17%;left:50%;transform:translateX(-50%);max-width:94vw;background:var(--panel);
+ padding:8px 18px;font-size:14px;text-align:center;border-radius:30px;pointer-events:none}
+#notice:empty{display:none}
+dialog{background:var(--panel);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+ border:1px solid var(--line);border-radius:26px;box-shadow:0 16px 70px #0005;
+ max-width:min(94vw,540px);width:540px;max-height:88dvh;padding:0 26px 26px;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#00091e85}
+.head{position:sticky;top:0;padding:20px 0 13px;justify-content:space-between;background:#071829fb;z-index:1}
+h2{font:normal 28px Georgia,serif;margin:0}
+p{color:#c4d6e0;line-height:1.55;margin:10px 0 16px}
+b{color:var(--ice);font-weight:550}
+section button{padding:10px 14px;border:1px solid var(--line);margin:4px 0}
+.row{width:100%;display:flex;justify-content:space-between;min-height:50px;border-radius:14px;text-align:left;white-space:normal}
+.active{background:#76eed51e;border-color:#81e7d0ac;color:var(--ice)}
+section small{color:var(--muted);font-size:13px}
+input[type=range]{width:100%;min-height:38px;accent-color:var(--ice);cursor:pointer}
+@media(max-width:960px){
+ #versus span{display:none}
+ .brand{font-size:16px;gap:8px}
+ .brand svg{width:34px}
+}
+@media(max-width:760px){
+ :root{--margin:13px}
+ .brand span,#history span,#steps,#back span{display:none}
+ .icons,.side{gap:4px}
+ .circle{width:38px;height:38px;min-height:38px}
+ #level{font-size:12px;gap:5px;letter-spacing:.065em}
+ #objective{font-size:19px;max-width:94vw;margin:7px auto 0}
+ .chapter{width:100%;pointer-events:none}
+ #caption{font-size:15px;margin-bottom:17px}
+ .main{font-size:16px;min-width:145px;min-height:48px;padding:10px 13px;gap:7px}
+ .main svg{width:21px}
+ .right button,#back{min-width:37px;padding:6px}
+ .phase{font-size:9px;margin-top:16px}
+ #play{grid-template-columns:auto 1fr auto}
+ #play .middle{justify-content:center}
+ #play .main{min-width:115px;padding-inline:9px}
+ #playCompare{display:none}
+ header{top:max(12px,env(safe-area-inset-top))}
+ footer{bottom:max(14px,env(safe-area-inset-bottom))}
+ #notice{top:26%;width:max-content}
+}
+@media(max-width:440px){
+ .chapter{top:-3px}
+ #level{margin-right:39px}
+ #levelno{display:none}
+ #objective{font-size:18px}
+ dialog{padding-inline:16px}
+ .icons{gap:2px}
+ .circle{width:36px;height:36px;min-height:36px}
+ .right button{min-width:32px;padding:4px}
+}
+@media(max-width:350px){
+ .brand{visibility:hidden}
+ #level{margin-right:60px}
+ .main{min-width:123px;font-size:14px;padding:10px}
+ #launch i{display:none}
+}
+@media(max-height:510px){
+ header{top:6px}
+ .chapter{top:-6px}
+ footer{bottom:9px}
+ #caption{margin-bottom:5px;font-size:14px}
+ .phase{display:none}
+ .main{min-height:40px;font-size:15px;padding-block:6px;min-width:140px}
+ #objective{font-size:16px;margin-top:-3px}
+ .brand span,#history span,#versus span{display:none}
+ #labels span{font-size:11px}
+}
+</style>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Генезис">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+</head>
+<body>
+<canvas aria-label="Море. Потяни воду рядом с существом, чтобы создать течение."></canvas>
+<header>
+ <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true">
+ <g fill="none" stroke="currentColor" stroke-width="1">
+ <ellipse cx="21" cy="21" rx="8" ry="19"/><ellipse cx="21" cy="21" rx="8" ry="19" transform="rotate(60 21 21)"/>
+ <ellipse cx="21" cy="21" rx="8" ry="19" transform="rotate(120 21 21)"/>
+ <circle cx="21" cy="21" r="13"/><circle cx="21" cy="21" r="2" fill="currentColor"/></g></svg>
+ <span>Генезис</span></div>
+ <div class="chapter">
+ <button id="level" aria-label="Выбрать главу"><span id="levelno"></span><span id="name"></span><i data-icon="down"></i></button>
+ <div id="objective"></div>
+ </div>
+ <div class="icons">
+ <button id="help" class="circle" aria-label="Как играть" title="Как играть"><i data-icon="help"></i></button>
+ <button id="sound" class="circle" aria-label="Включить звук"></button>
+ </div>
+</header>
+<div id="labels" hidden><span></span><span></span></div>
+<div id="notice" role="status"></div>
+<footer>
+  <div id="caption" aria-live="polite"></div>
+  <div class="bar" id="edit">
+    <div class="side">
+      <button id="undo" class="circle" aria-label="Вернуться на ход" title="На ход назад (←)"><i data-icon="undo"></i></button>
+      <button id="redo" class="circle" aria-label="Вернуть ход" title="На ход вперёд (→)"><i data-icon="redo"></i></button>
+      <button id="steps"></button>
+    </div>
+    <button class="main" id="launch"><i data-icon="release"></i>Отпустить</button>
+    <div class="side right">
+      <button id="versus" aria-label="Сравнить ветви" title="Сравнить ветви"><i data-icon="split"></i><span>Сравнить</span></button>
+      <button id="history"><i data-icon="branch"></i><span>История</span></button>
+    </div>
+  </div>
+  <div class="bar" id="play" hidden>
+    <div class="side"><button id="back"><i data-icon="undo"></i><span>К течениям</span></button></div>
+    <div class="side middle">
+      <button id="pause" class="main"></button>
+      <button id="next" class="main" hidden><span>Дальше</span><i data-icon="next"></i></button>
+    </div>
+    <div class="side right">
+      <button id="speed">1×</button>
+      <button id="replay" class="circle" aria-label="Повторить" title="Повторить"><i data-icon="again"></i></button>
+      <button id="playCompare" aria-label="Сравнить ветви" title="Сравнить ветви"><i data-icon="split"></i></button>
+    </div>
+  </div>
+  <div class="phase" id="phase"></div>
+</footer>
+<dialog>
+  <div class="head"><h2></h2><button class="circle" id="close" aria-label="Закрыть"><i data-icon="close"></i></button></div>
+  <section></section>
+</dialog>
+<script>
+'use strict';
+// Координаты воды общие для портретной и альбомной проекций.
+const water = {width:1000, height:500, margin:69, contact:168, core:48, field:172, separation:116, travel:390};
+const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const distance = (a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const species = {
+  sun:   {color:'#ffad3f', size:67, fixed:true},
+  rose:  {color:'#ff628c', size:70, fixed:true},
+  iris:  {color:'#b989ff', size:71, fixed:true, need:2},
+  sleep: {color:'#7a98cf', size:49, fixed:true},
+  moon:  {color:'#49e3ff', size:60},
+  ray:   {color:'#63ffd1', size:56},
+  shell: {color:'#8eabff', size:48},
+  silk:  {color:'#ff9fde', size:47}
+};
+function scene(name,goal,tip,places,extra={}){
+  const cells=places.map(([type,x,y],id)=>({id,type,x,y,need:1,...species[type]}));
+  const buds=type=>cells.filter(c=>type.includes(c.type)).map(c=>c.id);
+  return {name,goal,tip,cells,rule:{lit:buds(['rose','iris']),dark:buds(['sleep']),...extra}};
+}
+const chapters=[
+  scene('Первый свет','Зажги розовый цветок','Подведи медузу и к источнику, и к цветку в любом порядке. Встречи оставляют нити даже после расставания. Длинный путь можно разделить на несколько ходов.',[
+    ['sun',159,295],['moon',374,155],['ray',497,367],['shell',649,127],['rose',829,267]]),
+  scene('В унисон','Зажги два цветка в один такт','Свет проходит по одной нити за такт, какой бы длинной она ни была. Подбери пути равной длины.',[
+    ['sun',172,249],['ray',324,112],['moon',379,388],['shell',572,231],['rose',795,111],['rose',797,387]],{together:true}),
+  scene('Созвездие','Доставь два импульса к сиреневому цветку','Два зерна в сердцевине ждут света от разных соседей. Первый импульс сохраняется до прихода второго.',[
+    ['sun',159,250],['moon',371,114],['ray',371,386],['iris',821,250]]),
+  scene('Пробуждение','Зажги розовый цветок через сиреневый','Дай сиреневому цветку два импульса. Пусть он сам передаст свет дальше через третье существо. Если розовый цветок загорится и без него, попробуй иначе.',[
+    ['sun',118,250],['moon',334,110],['ray',334,390],['iris',573,250],['shell',740,80],['rose',888,250]],{via:3}),
+  scene('Тихая вода','Зажги цветок, не разбудив синий бутон','Свет уходит по всем нитям. Обогни спящий бутон сверху или снизу. Лишнюю встречу можно отменить.',[
+    ['sun',117,249],['shell',320,304],['sleep',500,225],['moon',669,352],['rose',891,222]]),
+  scene('Прилив','Зажги оба цветка в один такт, сохрани тишину','У сиреневого цветка два входа. Проложи две дороги по краям воды. Два существа помогут зажечь сиреневый цветок, ещё одно — розовый.',[
+    ['sun',120,250],['moon',292,249],['ray',220,430],['sleep',500,250],['shell',514,78],['iris',835,104],['rose',858,401]],{together:true}),
+  scene('Открытое море','Создай свою волну','Здесь нет условия победы. Пробуй разные встречи, сохраняй ветви и сравнивай их музыку.',[
+    ['sun',486,240],['silk',261,92],['ray',113,264],['shell',351,402],['iris',790,362],['moon',665,135],['rose',894,132]],{free:true})
+];
+function origin(chapter){
+  return {cells:chapter.cells,links:[]};
+}
+// Единичное течение. Амплитуда зависит только от начала жеста и его вектора.
+// По времени кадра ничего не интегрируется. Подвижные тела расходятся у границ.
+function current(state,[x,y,dx,dy]){
+  const {core,field,travel,margin,separation,contact,width,height}=water;
+  const cells=state.cells.map(c=>({...c})), links=[...state.links];
+  const known=new Set(links.map(e=>e.join('/')));
+  const strength=c=>{
+    const f=clamp((distance(c,{x,y})-core)/(field-core));
+    return c.fixed?0:(1-f*f*(3-2*f));
+  };
+  const n=Math.max(1,Math.ceil(Math.min(travel,Math.hypot(dx,dy))/12));
+  const flows=cells.map(c=>strength(c)*Math.min(1,travel/(Math.hypot(dx,dy)||1))/n);
+  function bound(c){c.x=clamp(c.x,margin,width-margin);c.y=clamp(c.y,margin,height-margin)}
+  for(let step=0;step<n;step++){
+    for(const c of cells)if(!c.fixed){
+      c.x+=dx*flows[c.id]; c.y+=dy*flows[c.id]; bound(c);
+    }
+    for(let k=0;k<4;k++)for(let i=0;i<cells.length;i++)for(let j=i+1;j<cells.length;j++){
+      const a=cells[i],b=cells[j],d=distance(a,b);
+      if(d<contact&&!known.has(i+'/'+j)){
+        known.add(i+'/'+j); links.push([i,j]);
+      }
+      if(d>=separation||a.fixed&&b.fixed)continue;
+      const scale=(separation-d)/(d||1);
+      const ux=(b.x-a.x||(!d?1:0))*scale,uy=(b.y-a.y)*scale;
+      const part=a.fixed?0:b.fixed?1:.5;
+      if(!a.fixed){a.x-=ux*part; a.y-=uy*part; bound(a)}
+      if(!b.fixed){b.x+=ux*(1-part); b.y+=uy*(1-part); bound(b)}
+    }
+  }
+  return {cells,links};
+}
+// Излучив однажды, сосед даёт ровно один вклад. Каждый такт одновременный.
+// omit — только проверка причинности. Хронология встреч и цель сюда не поступают.
+function wave({cells,links},omit=()=>false){
+  const lit=cells.map(c=>c.type==='sun'?0:Infinity),pulses=[],count=cells.map(()=>0);
+  let t=0;
+  while(lit.includes(t)){
+    for(const [a,b] of links){
+      const from=lit[a]===t?a:b,to=from===a?b:a;
+      if(lit[from]!==t||lit[to]<=t||omit(from,to))continue;
+      pulses.push({from,to,t});
+      count[to]++;
+    }
+    t++;
+    for(const c of cells)if(lit[c.id]===Infinity&&count[c.id]>=c.need)lit[c.id]=t;
+  }
+  return {lit,pulses,duration:t+.6};
+}
+function outcome({lit},rule,state){
+  if(rule.free)return 'Волна прошла';
+  if(rule.dark.some(i=>isFinite(lit[i])))return 'Синий бутон проснулся';
+  if(rule.lit.some(i=>!isFinite(lit[i])))return 'Свет не дошёл';
+  if(rule.together&&new Set(rule.lit.map(i=>lit[i])).size!==1)return 'Цветы раскрылись в разное время';
+  if(rule.via!=null){
+    const test=wave(state,i=>i===rule.via);
+    if(rule.lit.every(i=>isFinite(test.lit[i])))return 'Розовый цветок обошёлся без сиреневого';
+  }
+  return 'Море расцвело';
+}
+
+// Сравниваем только наблюдаемые времена пробуждения. Состав нитей может отличаться.
+function divergence(a,b){
+  return a.lit.reduce((tick,t,i)=>t===b.lit[i]?tick:Math.min(tick,t,b.lit[i]),Infinity);
+}
+
+// Палитра и живые формы. Неподвижные детали хранятся на прозрачных слоях.
+const tau=Math.PI*2,{sin,cos,abs,pow}=Math;
+const sprites=new Map();
+function seeded(s){
+  return ()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296);
+}
+function surface(w,h=w){
+  const c=document.createElement('canvas');
+  c.width=w;c.height=h;
+  return c;
+}
+function point(g,x,y,r,color){
+  g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,tau);g.fill();
+}
+function stroke(g,color,w=1){
+  g.strokeStyle=color;g.lineWidth=w;g.stroke();
+}
+function mist(g,x,y,r,color,a=1){
+  const grad=g.createRadialGradient(x,y,0,x,y,r);
+  grad.addColorStop(0,color+'ff');grad.addColorStop(.24,color+'80');
+  grad.addColorStop(.56,color+'26');grad.addColorStop(1,color+'00');
+  g.save();g.globalAlpha*=a;g.fillStyle=grad;g.fillRect(x-r,y-r,r*2,r*2);g.restore();
+}
+function orb(g,x,y,r,col){
+  mist(g,x,y,r*3.6,col,.9);
+  const a=g.createRadialGradient(x-r*.28,y-r*.36,0,x,y,r);
+  ['#ffffff',col+'ee',col+'55','#fff9edc9'].forEach((s,i)=>a.addColorStop([0,.36,.83,1][i],s));
+  point(g,x,y,r,a);
+  point(g,x-r*.35,y-r*.32,r*.175,'#fff');
+}
+// Параметрические линии образуют рёбра, живой край и зернистый шов.
+function tapestry(g,N,M,fn,col,seed){
+  const rng=seeded(seed);
+  for(let i=0;i<N;i++){
+    const u=i/(N-1);
+    g.beginPath();
+    for(let j=0;j<=M;j++){
+      const [x,y]=fn(u,j/M);
+      g.lineTo(x,y);
+    }
+    stroke(g,i%9===0?'#fffbd49c':col+(i%3?'42':'80'),i%9===0?.85:.53);
+    for(let j=0;j<4;j++){
+      const [x,y]=fn(u,j?rng():.995);
+      point(g,x,y,rng()**4*1.6+.15,rng()>.48?'#fffadcca':col);
+    }
+  }
+}
+function bloom(g,c){
+  const col=c.color,n=c.type==='sun'?15:c.type==='rose'?9:7;
+  for(let layer=0;layer<2;layer++){
+    const R=layer?42:66;
+    for(let k=0;k<n;k++){
+      g.save();g.rotate((k+.5*layer)*tau/n);
+      const h=R*(1+.085*sin(k*9.63));
+      const tone=k%2||layer?col:c.type==='sun'?'#ff743a':c.type==='rose'?'#ffabd0':'#74cdff';
+      const fn=(u,t)=>{
+        const a=u*tau,s=sin(t*Math.PI)**.72;
+        return [s*(cos(a)*h*4/n+9*sin(t*4))+.09*h*t,-t*h+.13*h*s*sin(a+t*3)+2*cos(3*a)*t];
+      };
+      g.beginPath();
+      for(let j=0;j<100;j++)g.lineTo(...fn(j<50?0:.5,j<50?j/50:(100-j)/50));
+      g.fillStyle=tone+'37';g.fill();
+      tapestry(g,17,30,fn,tone,k+layer);
+      g.restore();
+    }
+  }
+  for(let i=0;i<60;i++){
+    const a=2.4*i,r=3*Math.sqrt(i);
+    point(g,r*cos(a),r*sin(a),1.65,i%4?'#fffcccaa':col);
+  }
+  if(c.type==='sun')orb(g,0,0,16,'#ffe182');
+  else{
+    point(g,0,0,15,'#201135bb');
+    for(let k=0;k<c.need;k++)orb(g,(k-(c.need-1)/2)*15,0,6,col);
+  }
+}
+function jelly(g,c){
+  const col=c.color;
+  const dome=(u,t)=>{
+    const a=tau*u,arc=t*1.69,r=56*sin(arc)*(1+.045*cos(15*a)*t**4);
+    return [cos(a)*r,-50*cos(arc)+sin(a)*r*.35+4*sin(15*a)*t**5];
+  };
+  const shade=g.createLinearGradient(0,-50,0,24);
+  shade.addColorStop(0,'#e1fffddd'); shade.addColorStop(.25,col+'86');
+  shade.addColorStop(.7,'#4966e966');shade.addColorStop(1,col+'18');
+  g.beginPath();g.arc(0,4,55,Math.PI,tau);g.ellipse(0,4,55,19,0,0,Math.PI);g.fillStyle=shade;g.fill();
+  tapestry(g,150,42,dome,col,315);
+  tapestry(g,42,60,(u,t)=>dome(t,.95+.05*u),'#adfaff',54);
+  for(let i=-2;i<=2;i++)orb(g,i*12,6-i*i*3,i?5:10,i?'#6e9eff':'#ffd491');
+}
+function fins(g,c){
+  for(let side of [-1,1]){
+    g.save();g.scale(side,1);
+    const fn=(u,t)=>{
+      const wing=sin(t*Math.PI)**.75;
+      const fin=u*wing*(63+9*cos(u*21));
+      return [fin+sin(t*3)*6,-44+104*t-31*u*wing+fin*.23*sin(u*6+t*3)];
+    };
+    tapestry(g,126,56,fn,c.color,42);
+    tapestry(g,36,55,(u,t)=>fn(t,u),'#99ffdd',431);
+    g.restore();
+  }
+  for(let k=0;k<15;k++)orb(g,0,-34+k*5,1.3+4*sin(k/14*Math.PI),k%3?'#7bfff7':'#ffc480');
+}
+function spiral(g,c){
+  tapestry(g,230,32,(u,t)=>{
+    const a=u*2.35*tau+.58*t,r=4+51*u*u*(.64+.44*sin(3*t));
+    return [r*cos(a),r*sin(a)];
+  },c.color,56);
+  for(let k=0;k<68;k++){
+    const u=k/68,a=u*2.35*tau+.28,r=4+56*u*u;
+    point(g,r*cos(a),r*sin(a),u*2+.5,k%4?'#fff9cc':'#6adeff');
+  }
+  orb(g,0,0,9,'#94d4ff');
+}
+function body(c){
+  if(!sprites.has(c.type)){
+    const layer=surface(480),g=layer.getContext('2d');
+    g.translate(240,240);g.scale(3,3);
+    if(c.type==='shell')spiral(g,c);
+    else if(c.type==='ray')fins(g,c);
+    else if(!c.fixed)jelly(g,c);
+    else bloom(g,c);
+    sprites.set(c.type,layer);
+  }
+  return sprites.get(c.type);
+}
+function tails(g,c,t){
+  const n=c.fixed?27:18,col=c.color;
+  const grad=g.createLinearGradient(0,0,0,158);
+  grad.addColorStop(0,col+'c0');grad.addColorStop(.56,col+'79');grad.addColorStop(1,col+'00');
+  for(let i=0;i<n;i++){
+    g.save();
+    const u=i/(n-1)-.5;
+    if(c.fixed)g.rotate(u*tau+.12*sin(t+i*12));
+    const spread=c.fixed?0:c.type==='ray'?22:85;
+    const start=c.fixed?40:c.type==='ray'?26:2;
+    const length=(c.fixed?63:125)*(1+.22*cos(i*11+t*.39));
+    g.beginPath();
+    let x,y;
+    for(let j=0;j<23;j++){
+      const v=j/22;
+      x=spread*u*(1-.38*sin(v*4))+v*21*sin(v*5+t+u*3)+6*v*sin(v*13+t*2+i);
+      y=start+length*v;
+      g.lineTo(x,y);
+      if(i%4===0&&j%3===0){
+        g.fillStyle=col+'aa';g.fillRect(x-1,y-1,2,2);
+      }
+    }
+    stroke(g,grad,i%5?.84:2);
+    if(c.fixed||i%3===0)point(g,x,y,i%4?1:1.9,col+'a6');
+    g.restore();
+  }
+}
+function creature(g,c,t,age,charge){
+  const fire=age>=0,flash=fire?Math.exp(-age*2.8):0;
+  const phase=t*1.36+c.id*2.7;
+  const sz=c.size/(c.fixed?68:c.type==='shell'?54:58);
+  const scale=sz*(1+.038*sin(phase)+flash*.3+(fire?.095:0));
+  g.save();g.translate(c.x,c.y);
+  mist(g,0,0,162,c.color,fire?.73:.39);
+  if(fire){
+    mist(g,0,0,248,c.color,.29);
+    if(age<1.6){
+      g.save();g.globalAlpha*=1-age/1.6;
+      g.beginPath();g.arc(0,0,50+92*Math.sqrt(age),0,tau);stroke(g,c.color,1.5);
+      g.restore();
+    }
+  }
+  g.save();
+  const turn={moon:.75,silk:-.69,ray:-.84,shell:-1.84};
+  g.rotate(c.fixed?t*.06*(c.id%2?1:-1):turn[c.type]+.16*sin(phase*.5));
+  g.scale(scale,scale);
+  if(c.type==='sleep')g.globalAlpha*=.55;
+  tails(g,c,phase);
+  g.scale(1-.034*cos(phase),1+.056*cos(phase));
+  if(c.type==='shell')g.rotate(t*.19);
+  g.drawImage(body(c),-80,-80,160,160);
+  if(fire||c.type==='sun'){
+    g.globalCompositeOperation='lighter';
+    mist(g,0,0,68+flash*44,c.color,.56+.2*sin(phase));
+    mist(g,0,0,23+flash*27,'#fff6b8',.8);
+  }
+  g.restore();
+  if(c.need===2){
+    for(let i=0;i<2;i++)orb(g,(i-.5)*16,0,6,i<charge?'#fff88e':'#8c5fc9');
+  }
+  if(c.type==='sleep'&&!fire){
+    point(g,0,0,18,'#d7efff');point(g,6,-5,16,'#14223d');
+  }
+  g.restore();
+}
+
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+let W,H,dpr,sky,views=[];
+const dust=[],random=seeded(5678);
+for(let i=0;i<980;i++)dust.push([random(),random(),random(),random()*tau]);
+function ocean(){
+  // Статическая объёмная дымка в нескольких масштабах, без сетевых текстур.
+  const w=Math.min(W,990),h=Math.round(w*H/W);
+  sky=surface(w,h);
+  const g=sky.getContext('2d'),rng=seeded(790);
+  const noise=Float32Array.from({length:65536},rng);
+  const tap=(i,j)=>noise[(i&255)+((j&255)<<8)];
+  function field(x,y){
+    let i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j;
+    u*=u*(3-2*u);v*=v*(3-2*v);
+    return (tap(i,j)*(1-u)+tap(i+1,j)*u)*(1-v)+(tap(i,j+1)*(1-u)+tap(i+1,j+1)*u)*v;
+  }
+  const pixels=g.createImageData(w,h),p=pixels.data;
+  for(let i=0;i<w*h;i++){
+    const x=(i%w)/w,y=Math.floor(i/w)/h;
+    let u=x*3+9,v=y*4+10,F=0;
+    for(let k=0,s=.53;k<7;k++,s*=.54){
+      const f=field(u,v); F+=f*s; u=u*2.15+f;v=v*2.18-f;
+    }
+    const l=F**2+.03,d=rng()*4;
+    const lane=(x-.45)*.55+y-.44+.38*(F-.52)+.08*sin(x*6);
+    const a=1/(1+lane*lane*39);
+    const light=l*(.23+1.6*a)*(.85+.28*sin(x*7));
+    const ink=l*(.1+1.4*pow(x,2))*(.2+.65*y);
+    p[4*i]=2+light*6+ink*49+d;
+    p[4*i+1]=6+light*63+ink*17+d;
+    p[4*i+2]=20+light*80+ink*68+d;
+    p[4*i+3]=255;
+  }
+  g.putImageData(pixels,0,0);
+  g.globalCompositeOperation='lighter';
+  for(let i=0;i<3800;i++){
+    const x=rng()*w,y=rng()*h,r=rng()**8;
+    g.globalAlpha=rng()*.51;
+    point(g,x,y,r+.19,'#c2fff9');
+    if(r>.84)mist(g,x,y,6,'#65dfff',.43);
+  }
+  g.globalAlpha=1;
+  mist(g,w*.27,h*.2,w*.35,'#0e8fb3',.24);
+  mist(g,w*.87,h*.5,h*.48,'#812470',.2);
+}
+function fit(){
+  W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(4e6/W/H));
+  canvas.width=W*dpr;canvas.height=H*dpr;
+  ocean();
+}
+function viewport(i,multi){
+  const narrow=W<H*.94,side=multi&&W/H>1.47;
+  const w=side?W/2:W,h=H-(H<510?127:(W<650?258:223));
+  const top=H<510?64:(W<650?107:104);
+  const hh=multi&&!side?h/2:h;
+  const vertical=!multi&&narrow;
+  const s=Math.min((vertical?hh:w)/water.width,(vertical?w:hh)/water.height);
+  return {x:w/2+(side?i*w:0),y:top+hh/2+(multi&&!side?hh*i:0),s,vertical,
+    edge:top+(multi&&!side?hh*i:0)};
+}
+function world(e){
+  const {x,y,s,vertical}=viewport(0,false);
+  const a=(e.clientX-x)/s,b=(e.clientY-y)/s;
+  return {x:500+(vertical?b:a),y:250+(vertical?-a:b)};
+}
+function background(g,t){
+  g.drawImage(sky,0,0,W,H);
+  g.save();
+  g.globalCompositeOperation='lighter';
+  for(let i=0;i<40;i++){
+    const u=i/40,swim=.035*sin(t*.31+u*5);
+    g.beginPath();g.moveTo(-20,H*(.2+u*.44));
+    g.bezierCurveTo(W*.24,H*(.06+swim+u*.3),W*.36,H*(.96-swim-u*.13),W+10,H*(.28+u*.33));
+    stroke(g,'#6be3ff09',.6);
+  }
+  for(const [x,y,z,a] of dust){
+    const u=((x+.56+.006*t*z+.017*sin(a+t*.4))%1)*W;
+    const v=((y+.84+t*.002*z+.016*cos(t*.56+a))%1)*H;
+    g.globalAlpha=(.46+.33*sin(a+t*.8))*(.2+z*.8);
+    if(z>.965)mist(g,u,v,(z-.96)*365,a>4?'#ff8ba6':'#50ddec',.54);
+    else point(g,u,v,.24+z*z*1.25,a>5?'#ffce98':'#86f8ff');
+  }
+  g.restore();
+}
+function thread(g,a,b,t,pulse){
+  const x=b.x-a.x,y=b.y-a.y,len=Math.hypot(x,y)||1;
+  function bead(u,k=0){
+    const m=sin(u*Math.PI)*(sin(t+a.id+u*6)*8+len*.08+k);
+    return [a.x+u*x-m*y/len,a.y+u*y+m*x/len];
+  }
+  for(let k=-1;k<=1;k++){
+    g.beginPath();
+    for(let i=0;i<=36;i++)g.lineTo(...bead(i/36,k*5));
+    stroke(g,k?'#7ecbff50':'#a2f6ffc7',k?.88:1.55);
+  }
+  for(let i=0;i<len/16;i++){
+    const u=(i*16/len+t*.038)%1;
+    point(g,...bead(u),1.25,'#e3fffbcc');
+  }
+  if(pulse!=null)for(let i=16;i>=0;i--){
+    const u=pulse[0]-pulse[1]*i*.013;
+    if(u<0||u>1)continue;
+    const [x,y]=bead(u);
+    if(i===0)mist(g,x,y,52,'#ffb239');
+    point(g,x,y,6-i*.31,i<4?'#fffccd':'#ffc86999');
+  }
+}
+function guide(g,a,b,t){
+  const u=(t*.44)%1,d=distance(a,b),angle=Math.atan2(b.y-a.y,b.x-a.x);
+  g.save();g.translate(a.x,a.y);g.rotate(angle);
+  for(let j=0;j<3;j++){
+    const x=68+(d-140)*u-j*11;
+    g.globalAlpha=(1-j*.28)*sin(u*Math.PI);
+    g.beginPath();g.moveTo(x-6,-7);g.lineTo(x,0);g.lineTo(x-6,7);
+    stroke(g,'#ffefb6',2.4);
+  }
+  g.restore();
+}
+function paint(g,state,v,t,run,time,hint,gesture){
+  g.save();g.translate(v.x,v.y);if(v.vertical)g.rotate(Math.PI/2);
+  g.scale(v.s,v.s);g.translate(-500,-250);
+  const {links,cells}=state;
+  const pulses=run?.pulses||[];
+  g.globalCompositeOperation='lighter';
+  for(const [a,b] of links){
+    const p=pulses.find(p=>p.t<=time&&time<=p.t+1&&((p.from===a&&p.to===b)||(p.from===b&&p.to===a)));
+    thread(g,cells[a],cells[b],t,p&&[p.from===a?time-p.t:1-time+p.t,p.from===a?1:-1]);
+  }
+  g.globalCompositeOperation='source-over';
+  for(const c of cells){
+    const charge=pulses.filter(p=>p.to===c.id&&time>=p.t+1).length;
+    creature(g,c,t,run?time-run.lit[c.id]:-1,charge);
+  }
+  if(hint)guide(g,...hint,t);
+  if(gesture){
+    const [x,y,dx,dy]=gesture;
+    g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx));
+    const length=Math.hypot(dx,dy);
+    for(let i=-5;i<=5;i++){
+      const sy=i*9;
+      g.beginPath();g.moveTo(0,sy);
+      g.bezierCurveTo(length*.25,sy*1.6,length*.76,sy*1.4,length,sy*.5);
+      stroke(g,'#c7ffff60',1.45);
+    }
+    mist(g,length,0,61,'#64ddff',.4);
+    g.restore();
+  }
+  g.restore();
+}
+
+const $=id=>document.getElementById(id);
+const paths={
+  down:'M5 9l7 7 7-7', next:'M4 12h16m-7-7 7 7-7 7',
+  undo:'M9 5 3 11l6 6M4 11h10q7 0 7 8',redo:'M15 5l6 6-6 6m5-6H10q-7 0-7 8',
+  again:'M4 11a8 8 0 1 1 1 6M4 4v7h7',
+  branch:'M6 4a2 2 0 1 0 .1 0M6 8v8m0 0a2 2 0 1 0 .1 0M18 4a2 2 0 1 0 .1 0M6 16c0-6 12 0 12-8',
+  split:'M3 4h6v16H3zm12 0h6v16h-6zM12 2v20',
+  help:'M8 8a4 4 0 1 1 5.5 3.7Q12 12 12 15M12 19h.1',
+  close:'M5 5l14 14M19 5 5 19',
+  speaker:'M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12',
+  silent:'M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5',
+  release:'M12 3v18M6 8l6-6 6 6M2 9q1 10 10 12 9-2 10-12M6 11l6 7 6-7',
+  pause:'M8 5v14m8-14v14',play:'M6 4v16l13-8Z'
+};
+function icon(k){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='pause'?3:1.6)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+}
+for(const i of document.querySelectorAll('i'))i.innerHTML=icon(i.dataset.icon);
+let audio,on=false,noticeTimer;
+function notify(msg){
+  $('notice').textContent=msg;clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>$('notice').textContent='',2900);
+}
+function soundUI(){
+  $('sound').innerHTML=icon(on?'speaker':'silent');
+  $('sound').ariaLabel=$('sound').title=on?'Выключить звук':'Включить звук';
+}
+function pluck(i,loud=.08){
+  if(!on||!audio)return;
+  const now=audio.currentTime;
+  const hz=220*2**([0,7,12,16,19,21,24,28][i%8]/12);
+  for(const [factor,gain,duration] of [[1,1,2.4],[2.001,.3,1.3],[3.005,.09,.75],[.5,.4,3.8]]){
+    const osc=audio.createOscillator(),gainNode=audio.createGain();
+    osc.frequency.value=hz*factor;
+    gainNode.gain.setValueAtTime(0,now);
+    gainNode.gain.linearRampToValueAtTime(loud*gain,now+.06);
+    gainNode.gain.exponentialRampToValueAtTime(.0001,now+duration);
+    osc.connect(gainNode).connect(audio.destination);osc.start(now);osc.stop(now+duration+.01);
+  }
+}
+$('sound').onclick=()=>{
+  try{
+    audio??=new (window.AudioContext||window.webkitAudioContext)();
+    on=!on;if(on)audio.resume();else audio.suspend();
+    soundUI();pluck(2);
+  }catch{notify('В этом браузере звук недоступен')}
+};
+soundUI();
+
+const bookKey='genesis.tides.1';
+function blank(){return {level:0,levels:chapters.map(()=>({branches:[[]],id:0,pos:0,won:false,stamps:[]}))}}
+let book=blank(),stored=true;
+try{
+  const data=JSON.parse(localStorage.getItem(bookKey));
+  if(data?.levels.length===chapters.length)book=data;
+}catch{stored=false}
+let level,log,state,preview,drag,replace=false,compareID;
+function save(){
+  try{localStorage.setItem(bookKey,JSON.stringify(book))}
+  catch{
+    if(stored)notify('Сохранение недоступно. История останется до закрытия страницы.');
+    stored=false;
+  }
+}
+function moves(){return log.branches[log.id]}
+function reconstruct(branch,pos=branch.length){
+  return branch.slice(0,pos).reduce(current,origin(level));
+}
+function select(pos,id=log.id){
+  drag=preview=null;replace=false;
+  if(id!==log.id)compareID=log.id;
+  log.id=id;log.pos=clamp(pos,0,moves().length);
+  state=reconstruct(moves(),log.pos);save();refresh();
+}
+function edit(m){
+  const pos=log.pos,old=moves();
+  if(pos<old.length||log.stamps.includes(log.id)){
+    compareID=log.id;
+    const branch=old.slice(0,pos).concat([m],replace?old.slice(pos+1):[]);
+    log.id=log.branches.push(branch)-1;
+    select(branch.length);
+    notify('Создана ветвь '+(log.id+1)+' · Сравни обе волны');
+  }else{
+    old.push(m);select(pos+1);
+  }
+}
+function loadChapter(id){
+  runs=null;book.level=id;level=chapters[id];log=book.levels[id];
+  compareID=log.branches.findLastIndex((_,i)=>i!==log.id);
+  $('name').textContent=level.name;
+  $('levelno').textContent=level.rule.free?'∞':String(id+1).padStart(2,'0');
+  $('objective').textContent=level.goal;
+  select(log.pos);
+}
+const dialog=document.querySelector('dialog'),content=dialog.querySelector('section');
+function modal(title){
+  if(runs&&!done){paused=true;refresh()}
+  dialog.querySelector('h2').textContent=title;content.replaceChildren();
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+}
+function row(name,after,fn,active=false){
+  const b=document.createElement('button');
+  b.innerHTML='<span>'+name+'</span><small>'+after+'</small>';
+  b.className='row'+(active?' active':'');
+  b.onclick=()=>{dialog.close();fn()};
+  content.appendChild(b);
+}
+$('close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog&&e.clientX!==0){
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+}};
+$('level').onclick=()=>{
+  modal('Главы');
+  chapters.forEach((v,i)=>row((v.rule.free?'∞':String(i+1).padStart(2,'0'))+'　'+v.name,
+    book.levels[i].won?'Пройдено':v.rule.free?'Свободная игра':'',()=>loadChapter(i),i===book.level));
+};
+$('help').onclick=()=>{
+  modal('Как играть');
+  content.innerHTML='<p><b>Ты управляешь прошлым. Будущее складывается само.</b></p>'+
+  '<p>Потяни воду у медузы, ската или раковины. Течение подхватит всех рядом. Источник и цветы остаются на месте. Раздели дальний путь на несколько ходов.</p>'+
+  '<p>При сближении рождается нить. Она сохранится, даже когда существа разойдутся. Порядок встреч выбираешь ты.</p>'+
+  '<p>Нажми «Отпустить». Золотой источник даст один импульс. За такт свет проходит по одной нити. Каждое существо вспыхивает один раз и передаёт свет всем соседям, которые ещё ждут его. Сиреневому цветку нужны два разных соседа.</p>'+
+  '<p><b>'+level.name+'</b><br>'+level.tip+'</p>'+
+  '<p>В «Истории» выбери прошлый ход и измени течение. Прежняя ветвь сохранится. Сравнить волны можно с одного пуска.</p>'+
+  '<small>← и → — по ходам · Пробел — пуск или пауза · Esc — назад</small>';
+};
+function history(){
+  modal('История');
+  content.innerHTML='<p>Ветвь '+(log.id+1)+'　·　Ход <b id="num">'+log.pos+'</b> из '+moves().length+'</p>'+
+    '<input aria-label="Выбрать ход" type="range" min="0" max="'+moves().length+'" value="'+log.pos+'">';
+  const slider=content.querySelector('input');
+  slider.disabled=!moves().length;
+  slider.oninput=()=>{
+    $('num').textContent=slider.value;
+    change.hidden=Number(slider.value)===moves().length;
+    if(!change.hidden)change.firstChild.textContent='Изменить ход '+(Number(slider.value)+1);
+  };
+  row('Вернуться к этому моменту','',()=>select(+slider.value),true);
+  row('Изменить ход '+(log.pos+1),'Сохранить остальные',()=>{select(+slider.value);replace=true;refresh()});
+  const change=content.lastChild;
+  change.hidden=log.pos===moves().length;
+  row('С начала','Все ветви сохранятся',()=>select(0));
+  const help=document.createElement('p');help.textContent='После возврата новое течение начнёт отдельную ветвь.';content.append(help);
+  log.branches.forEach((b,i)=>row('Ветвь '+(i+1),'Ходов · '+b.length,()=>select(b.length,i),i===log.id));
+  const small=document.createElement('small');
+  small.textContent=stored?'История хранится в этом браузере.':'Сохранение недоступно. История хранится до закрытия страницы.';
+  content.append(small);
+}
+function versus(){
+  modal('Сравнить волны');
+  content.innerHTML='<p>Ветвь '+(log.id+1)+', ход '+log.pos+'. Выбери вторую историю для одновременного пуска.</p>';
+  log.branches.forEach((b,i)=>{
+    if(i===log.id&&log.pos===b.length)return;
+    row('Ветвь '+(i+1),'Ходов · '+b.length,()=>launch({id:i,pos:b.length}),i===compareID);
+  });
+  if(log.pos)row('До последнего хода','Ход '+(log.pos-1),()=>launch({id:log.id,pos:log.pos-1}));
+  if(log.pos>1)row('Исходное море','Ход 0',()=>launch({id:log.id,pos:0}));
+}
+$('steps').onclick=$('history').onclick=history;
+$('versus').onclick=$('playCompare').onclick=versus;
+$('undo').onclick=()=>select(log.pos-1);
+$('redo').onclick=()=>select(log.pos+1);
+
+let runs=null,paused=false,done=false,elapsed=0,clock=0,rate=1,previous=0;
+const success='Море расцвело';
+function tutorial(){
+  if(book.level||runs||replace)return null;
+  const {links,cells}=state;
+  const side=id=>links.filter(e=>e.includes(id)).map(([a,b])=>a===id?b:a);
+  const gold=side(0),rose=side(4);
+  if(gold.length&&rose.length){
+    if(wave(state).lit[4]!==Infinity)return {msg:'Путь открыт. Отпусти течение и смотри, как пойдёт свет.'};
+    return {msg:'Сблизь существ на концах двух нитей.',pair:[cells[gold[0]],cells[rose[0]]]};
+  }
+  if(gold.length)return {msg:'Теперь подведи существо на нити к розовому цветку.',pair:[cells[gold[0]],cells[4]]};
+  if(rose.length)return {msg:'Подведи существо на нити к золотому источнику.',pair:[cells[rose[0]],cells[0]]};
+  return {msg:'Потяни голубую медузу к золотому источнику.',pair:[cells[1],cells[0]]};
+}
+function comparisonText(){
+  const tick=divergence(runs[0].run,runs[1].run);
+  return isFinite(tick)?'Пробуждения разошлись на такте '+tick:'Пробуждения совпали';
+}
+function refresh(){
+  document.body.classList.toggle('running',!!runs);
+  $('edit').hidden=!!runs;$('play').hidden=!runs;
+  $('labels').hidden=runs?.length!==2;
+  const noCompare=!log.pos&&log.branches.length===1;
+  $('versus').hidden=$('playCompare').hidden=noCompare;
+  if(!runs){
+    $('undo').disabled=log.pos===0;
+    $('redo').disabled=log.pos===moves().length;
+    $('steps').textContent='Ход '+log.pos;
+    $('phase').textContent='Становление'+(log.branches.length>1?' · Ветвь '+(log.id+1):'');
+    $('caption').textContent=replace?'Замени ход '+(log.pos+1)+'. Следующие течения повторятся.':
+      tutorial()?.msg||(!log.pos?level.tip.split('. ')[0]+'.':'Встречи оставляют нити. Пора отпустить?');
+    return;
+  }
+  const first=runs[0],won=done&&first.result===success,multi=runs.length>1;
+  $('next').hidden=!won||multi;
+  $('pause').hidden=won&&!multi;
+  $('pause').innerHTML=done?icon('again')+'Повторить':paused?icon('play')+'Дальше':icon('pause')+'Пауза';
+  $('replay').hidden=done&&$('next').hidden;
+  $('phase').textContent=done?'Волна завершена':paused?'Пауза':'Развёртывание';
+  $('caption').textContent=done?(multi?comparisonText():first.result+(won||level.rule.free?'':' · Попробуй другое течение')):
+    multi?'Обе волны стартовали вместе':'Следи за светом, который бежит по нитям';
+  if(multi)runs.forEach((r,i)=>{
+    const label=$('labels').children[i],v=viewport(i,true);
+    label.style.left=v.x+'px';label.style.top=v.edge-4+'px';
+    label.textContent='Ветвь '+(r.id+1)+' · Ход '+r.pos+(done?' · '+r.result:'');
+  });
+}
+function launch(other){
+  replace=false;drag=preview=null;
+  runs=[{state,id:log.id,pos:log.pos}];
+  if(other)runs.push({...other,state:reconstruct(log.branches[other.id],other.pos)});
+  for(const r of runs){
+    if(r.pos===log.branches[r.id].length&&!log.stamps.includes(r.id))log.stamps.push(r.id);
+    r.run=wave(r.state);r.result=outcome(r.run,level.rule,r.state);
+  }
+  save();restart();
+}
+function restart(){
+  paused=done=false;elapsed=0;
+  pluck(0);refresh();
+}
+function stop(){runs=null;replace=false;refresh()}
+function pause(){
+  if(done)return restart();
+  paused=!paused;refresh();
+}
+function advance(dt){
+  const before=elapsed;elapsed+=dt*rate/1.04;
+  if(Math.floor(before)<Math.floor(elapsed)){
+    const tick=Math.floor(elapsed);
+    const notes=new Set();
+    for(const r of runs)r.run.lit.forEach((l,i)=>{if(l===tick)notes.add(i)});
+    for(const i of notes)pluck(i,.09/Math.sqrt(notes.size));
+  }
+  if(runs.every(r=>elapsed>=r.run.duration)){
+    done=true;
+    if(runs.some(r=>r.result===success)){
+      log.won=true;save();pluck(2,.05);pluck(5,.04);
+    }
+    refresh();
+  }
+}
+$('launch').onclick=()=>launch();
+$('back').onclick=stop;
+$('speed').onclick=()=>{
+  rate=rate===1?2:rate===2?.5:1;$('speed').textContent=String(rate).replace('.',',')+'×';
+};
+$('next').onclick=()=>loadChapter(book.level+1);
+$('pause').onclick=pause;
+$('replay').onclick=restart;
+function cancel(){
+  drag=preview=null;
+}
+canvas.onpointerdown=e=>{
+  if(runs||drag||e.button!==0||dialog.open)return;
+  canvas.setPointerCapture(e.pointerId);
+  drag={...world(e),pointer:e.pointerId};
+};
+function aim(e){
+  if(e.pointerId!==drag?.pointer)return;
+  const p=world(e);
+  drag.move=[drag.x,drag.y,p.x-drag.x,p.y-drag.y].map(n=>Math.round(n*100)/100);
+  preview=current(state,drag.move);
+}
+canvas.onpointermove=aim;
+canvas.onpointerup=e=>{
+  if(e.pointerId!==drag?.pointer)return;
+  aim(e);
+  const moved=preview.cells.some((c,i)=>distance(c,state.cells[i])>=4);
+  const count=preview.links.length-state.links.length,m=drag.move;
+  cancel();
+  if(!moved&&!count)return notify('Начни движение на медузе, скате или раковине');
+  edit(m);pluck(count?state.links.length%6+1:0,count?.076:.025);
+};
+canvas.onpointercancel=canvas.onlostpointercapture=cancel;
+window.onkeydown=e=>{
+  if(dialog.open||e.repeat||e.metaKey||e.ctrlKey||e.altKey||drag)return;
+  if(e.key==='Escape')stop();
+  if(e.key===' '){
+    e.preventDefault();runs?pause():launch();
+  }
+  if(!runs&&e.key==='ArrowLeft')select(log.pos-1);
+  if(!runs&&e.key==='ArrowRight')select(log.pos+1);
+};
+window.onresize=()=>{cancel();fit();refresh()};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&runs&&!done){paused=true;refresh()}
+});
+function frame(now){
+  const dt=Math.min(.09,(now-previous)/1000);
+  previous=now;
+  if(!runs||!paused)clock+=dt;
+  if(runs&&!done&&!paused)advance(dt);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  background(ctx,clock);
+  if(runs)runs.forEach((r,i)=>paint(ctx,r.state,viewport(i,runs.length>1),clock,r.run,elapsed));
+  else paint(ctx,preview||state,viewport(0,false),clock,null,0,!drag&&tutorial()?.pair,drag?.move);
+  requestAnimationFrame(frame);
+}
+fit();loadChapter(book.level);
+if(!stored)notify('История сохранится только до закрытия страницы');
+requestAnimationFrame(frame);
+
+</script>
+<script>
+(() => {
+  let status = "Для игры без сети нужен первый запуск с интернетом.";
+  const helpButton = document.getElementById('help');
+  const dialogText = document.querySelector('dialog section');
+  function report(msg) {
+    status = msg;
+    const badge = document.getElementById('offlineStatus');
+    if (badge) badge.textContent = status;
+  }
+  helpButton.addEventListener('click', () => {
+    const p = document.createElement('p');
+    p.id = 'offlineStatus';
+    p.textContent = status;
+    dialogText.append(p);
+  });
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('./sw.js', {scope:'./'})
+    .then(() => navigator.serviceWorker.ready)
+    .then(async reg => {
+      if (reg.scope !== new URL('./',location.href).href) return;
+      if (!(await caches.match(reg.scope))) return;
+      report('Игра сохранена на этом устройстве. Можно играть без сети.');
+      if (stored && !sessionStorage.getItem('seaReady')) {
+        sessionStorage.setItem('seaReady','1');
+        notify('Можно играть без сети');
+      }
+    }).catch(() => report('Автономная копия пока недоступна. Открой игру ещё раз с интернетом.'));
+})();
+</script>
+</body></html>
