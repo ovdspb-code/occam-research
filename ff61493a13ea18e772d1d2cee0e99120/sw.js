@@ -1,14 +1,22 @@
 const root = self.registration.scope;
-const store = 'genesis-' + root + '-v1';
+const store = 'genesis-' + root + '-v1.1';
 const pages = ['./', 'manifest.json', 'icon.png'].map(p => new URL(p, root).href);
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(store);
-    await cache.addAll(pages.map(url => new Request(url, {cache:'reload'})));
+    const resp = await fetch(root + '?genesis=1.1', {cache:'reload'});
+    if (!resp.ok || !(await resp.clone().text()).includes('name="genesis-version" content="1.1"')) {
+      throw new Error('Pending website update');
+    }
+    await cache.addAll(pages.slice(1).map(url => new Request(url, {cache:'reload'})));
+    await cache.put(root, resp);
     await self.skipWaiting();
   })());
 });
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  await self.clients.claim();
+  await caches.delete('genesis-' + root + '-v1');
+})()));
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;

@@ -130,6 +130,45 @@ input[type=range]{width:100%;min-height:38px;accent-color:var(--ice);cursor:poin
  .brand span,#history span,#versus span{display:none}
  #labels span{font-size:11px}
 }
+#analysis{margin-left:7px;color:var(--ice);background:#082733eb;border-color:#84e4d7ac}
+@media(max-width:760px){
+ #play .middle:has(#analysis:not([hidden])) #pause{min-width:42px;width:42px;font-size:0;gap:0}
+ #play .middle:has(#analysis:not([hidden])) #pause svg{width:20px}
+ #analysis{padding-inline:10px}
+}
+.lab{line-height:1.42;font-size:15px}
+.lab h3{margin:18px 0 6px;font-size:17px;font-weight:550}
+.lab p{margin:5px 0 10px;line-height:1.42}
+.lab small{display:block;line-height:1.4;margin:5px 0 9px;color:#b9d1da}
+.lab table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:14px}
+.lab th,.lab td{padding:5px 3px;text-align:center;border-bottom:1px solid #9de8e724}
+.lab th{color:#c6eeee;font-weight:500;font-size:13px}
+.lab th:first-child{text-align:left}
+.lab td.changed{background:#ffbb5c18;color:#ffdd93;font-weight:600}
+.lab td.asleep{color:var(--muted)}
+.lab .divide{border-left:1px solid var(--line)}
+.lab .names{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.lab .names span{padding:5px 0}
+.lab .names small{margin:2px 0 0}
+.lab select{display:block;font:inherit;font-size:16px;background:#0a2335;border:1px solid var(--line);
+ color:inherit;border-radius:12px;padding:10px;width:100%;margin-top:5px}
+.lab label{display:block;margin:12px 0 6px}
+.lab summary{padding:12px 0;cursor:pointer;color:var(--ice)}
+.lab details{margin-top:6px;border-top:1px solid var(--line)}
+.lab button{font-size:14px;padding:8px 11px;white-space:normal}
+.lab button+button{margin-left:4px}
+.lab .start{display:block;width:100%;color:#0c2434;background:var(--ice);font-weight:600;font-size:16px}
+.lab .mark{color:#ffdc91}
+.lab .report{margin:9px 0 12px;border-left:2px solid var(--ice);padding-left:12px}
+.lab .entry{display:flex;align-items:center;gap:7px;padding:5px 0}
+.lab .entry button{margin:0}
+.lab .entry span{flex:1}
+@media(max-width:420px){
+ .lab{font-size:14px}
+ .lab td,.lab th{padding:4px 2px;font-size:12px}
+ .lab .entry{flex-wrap:wrap}
+ .lab .entry span{flex-basis:100%}
+}
 </style>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
@@ -139,6 +178,7 @@ input[type=range]{width:100%;min-height:38px;accent-color:var(--ice);cursor:poin
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
+<meta name="genesis-version" content="1.1">
 </head>
 <body>
 <canvas aria-label="Море. Потяни воду рядом с существом, чтобы создать течение."></canvas>
@@ -178,6 +218,7 @@ input[type=range]{width:100%;min-height:38px;accent-color:var(--ice);cursor:poin
     <div class="side"><button id="back"><i data-icon="undo"></i><span>К течениям</span></button></div>
     <div class="side middle">
       <button id="pause" class="main"></button>
+      <button id="analysis" hidden>Разбор</button>
       <button id="next" class="main" hidden><span>Дальше</span><i data-icon="next"></i></button>
     </div>
     <div class="side right">
@@ -827,6 +868,7 @@ function comparisonText(){
 }
 function refresh(){
   document.body.classList.toggle('running',!!runs);
+  $('analysis').hidden=!(done&&runs?.length===2);
   $('edit').hidden=!!runs;$('play').hidden=!runs;
   $('labels').hidden=runs?.length!==2;
   const noCompare=!log.pos&&log.branches.length===1;
@@ -949,6 +991,222 @@ function frame(now){
 fit();loadChapter(book.level);
 if(!stored)notify('История сохранится только до закрытия страницы');
 requestAnimationFrame(frame);
+
+// Этот модуль не меняет ни журнал, ни объекты игрового раунда.
+// В JSON такт null означает, что участник так и не проснулся.
+const labRules='GENESIS-1:sha256:e910cf014b668f2bef3a3a0fa9cd5e2462e8d4f9cc1267ad625c678090aa5362', labFormat='genesis.probe/1';
+function compareMoves(left,right){
+  if(left.length!==right.length)return {kind:'pair'};
+  let step=null;
+  for(let i=0;i<left.length;i++)if(!left[i].every((v,k)=>v===right[i][k])){
+    if(step!==null)return {kind:'pair'};
+    step=i+1;
+  }
+  return step===null?{kind:'same'}:{kind:'one',step};
+}
+function allowedProbes(left,right){
+  const links=left.links.filter(([i,j])=>right.links.some(([a,b])=>i===a&&j===b));
+  return [...links.map(([a,b])=>({type:'thread',a,b})),
+    ...left.cells.filter(c=>c.type!=='sun').map(c=>({type:'outgoing',a:c.id}))];
+}
+function inspectPair(chapter,entries){
+  const scene=chapters[chapter];
+  if(!scene||entries.length!==2)throw Error('Нужны две истории одной главы');
+  const branches=entries.map(({branch,moves})=>{
+    if(!Number.isSafeInteger(branch)||branch<1||!Array.isArray(moves)
+      ||!moves.every(m=>Array.isArray(m)&&m.length===4&&m.every(Number.isFinite)))throw Error('Неверные ходы');
+    const before=moves.reduce(current,origin(scene));
+    const baseline=wave(before);
+    return {branch,moves,before,baseline,result:outcome(baseline,scene.rule,before)};
+  });
+  const [a,b]=branches;
+  return {chapter,branches,relation:compareMoves(a.moves,b.moves),choices:allowedProbes(a.before,b.before)};
+}
+function trial(pair,control,prediction='none',attempt=1){
+  const probe=pair.choices.find(p=>p.type===control.type&&p.a===control.a&&p.b===control.b);
+  if(!probe||!['same','different','none'].includes(prediction)
+     ||!Number.isSafeInteger(attempt)||attempt<1)throw Error('Проверка недоступна');
+  // Прогноз относится к вектору пробуждений, не к победе или геометрии нитей.
+  const forecast={prediction,attemptInDialog:attempt,blind:false};
+  const {a,b,type}=probe;
+  const block=(i,j)=>type==='thread'?(i===a&&j===b)||(i===b&&j===a):i===a;
+  const branches=pair.branches.map(r=>({...r,trial:wave(r.before,block)}));
+  const firstDifference=key=>divergence(branches[0][key],branches[1][key]);
+  const chapter=chapters[pair.chapter];
+  return JSON.parse(JSON.stringify({
+    format:labFormat,rules:labRules,chapter:pair.chapter,name:chapter.name,goal:chapter.rule,
+    turn:['x','y','dx','dy'],sleep:null,relation:pair.relation,probe,forecast,branches,
+    firstDifference:{baseline:firstDifference('baseline'),trial:firstDifference('trial')}
+  }));
+}
+// Проверяем полное воспроизведение из сохранённых векторов, включая обе трассы.
+// У координат возможна погрешность Math.hypot в разных движках браузера.
+function verifyTrial(data){
+  if(data?.format!==labFormat||data.rules!==labRules)return false;
+  function same(x,y,key){
+    if(x===y)return true;
+    if((key==='x'||key==='y')&&typeof x==='number'&&typeof y==='number')return Math.abs(x-y)<1e-8;
+    if(!x||!y||typeof x!=='object'||typeof y!=='object'||Array.isArray(x)!==Array.isArray(y))return false;
+    return Object.keys(x).length===Object.keys(y).length&&Object.keys(x).every(k=>
+      Object.hasOwn(y,k)&&same(x[k],y[k],k));
+  }
+  try{
+    const pair=inspectPair(data.chapter,data.branches);
+    return same(data,trial(pair,data.probe,data.forecast.prediction,data.forecast.attemptInDialog));
+  }catch{return false}
+}
+
+// Вход только из завершённого парного повтора. Хранилище отделено от игрового журнала.
+const labKey='genesis.probes.1';
+const kindNames={sun:'Источник',moon:'Медуза',ray:'Скат',shell:'Раковина',rose:'Роза',
+  iris:'Ирис',sleep:'Бутон',silk:'Медуза'};
+function namesFor(cells){
+  return cells.map(c=>{
+    const others=cells.filter(o=>kindNames[o.type]===kindNames[c.type]);
+    return kindNames[c.type]+(others.length>1?' '+(others.indexOf(c)+1):'');
+  });
+}
+function pairing(info){
+  if(info.kind==='same')return 'Последовательности течений совпали.';
+  if(info.kind==='pair')return 'Произвольная пара. Различаются число ходов или несколько течений.';
+  return 'Изменён только ход '+info.step+'. Все остальные течения совпадают.';
+}
+function probeName(names,p){
+  return p.type==='thread'?'Нить · '+names[p.a]+' ↔ '+names[p.b]:'Не передаёт · '+names[p.a];
+}
+function observations(data){
+  const [a,b]=data.branches,cells=a.before.cells,names=namesFor(cells),tested=!!a.trial;
+  const branch=(r,i)=>'<span><b>'+i+' · Ветвь '+r.branch+'</b><small>Ходов '+r.moves.length+
+    ' · '+r.result+'</small></span>';
+  function tick(v,separate=false,changed=false){
+    const sleep=!Number.isFinite(v);
+    const cls=[separate?'divide':'',changed?'changed':sleep?'asleep':''].join(' ');
+    return '<td class="'+cls+'">'+(sleep?'спит':v)+'</td>';
+  }
+  function line(r,i){
+    const first=r.baseline.lit[i];
+    return tick(first,true)+(tested?tick(r.trial.lit[i],false,first!==r.trial.lit[i]):'');
+  }
+  const headers=tested?'<th class="divide">Игра</th><th>Проба</th>':'<th class="divide">Игра</th>';
+  const columns=tested?2:1;
+  return '<p>'+pairing(data.relation)+'</p><div class="names">'+branch(a,'А')+branch(b,'Б')+'</div>'+
+    '<table aria-label="Такты пробуждений"><thead><tr><th>Участник</th><th class="divide" colspan="'+columns+
+    '">А</th><th class="divide" colspan="'+columns+'">Б</th></tr><tr><th>Такт</th>'+headers+headers+'</tr></thead><tbody>'+
+    cells.map((c,i)=>'<tr><th scope="row"><span style="color:'+c.color+'">●</span> '+names[i]+'</th>'+
+      line(a,i)+line(b,i)+'</tr>').join('')+'</tbody></table>'+
+    '<small>0 — пуск источника. «Спит» — свет не пробудил участника.'+
+    (tested?' Золотым отмечена перемена относительно игры.':'')+'</small>';
+}
+const limits='<details><summary>Что можно узнать · Канон 4.2</summary>'+
+  '<p><b>П1.</b> Вода сдвигает существ, встречи оставляют нити. Перед пуском у каждой ветви свои положения и нити. Течения уже закончились.</p>'+
+  '<p><b>П2.</b> Сравниваем такт первого пробуждения каждого участника. Для обеих ветвей выбираем одну и ту же помеху. Скрытые пути света могут отличаться при одинаковых тактах.</p>'+
+  '<p><b>П3.</b> Сопоставляем тех же участников по их местам в исходной главе. Смены носителей нет. Наследование здесь не проверяется.</p>'+
+  '<p><b>Т3.</b> Прерываем передачу при пуске. Изменение ответа указывает на роль передачи в исполнении этой волны. Как связь сформировалась и была ли необходима при формировании, такая проба не устанавливает.</p>'+
+  '<p><b>Т5 и Т8.</b> Если обычные такты совпали, а после общей пробы разошлись, одних обычных тактов для такого прогноза мало. Совпадение в одной пробе не гарантирует совпадения во всех других.</p>'+
+  '<p>Здесь виден частный игровой пример. Он не доказывает и не опровергает теоремы. Прогноз добровольный, без слепой проверки.</p></details>';
+function labReport(data){
+  const {baseline,trial:after}=data.firstDifference;
+  const {prediction,attemptInDialog:n}=data.forecast;
+  const same=after===null;
+  const heading=same?'В пробе такты совпали':'После пробы первое различие на такте '+after;
+  const match=prediction===(same?'same':'different');
+  const label={none:'Без прогноза',same:'Прогноз «Совпадут»',different:'Прогноз «Разойдутся»'}[prediction];
+  const effect=baseline===null&&!same?
+    '<p class="mark">Без помехи такты совпали у всех. По ним одним нельзя предсказать ответ на эту пробу.</p>':
+    baseline===null?'<p>Исходные такты тоже совпали.</p>':'<p>В игре первое различие было на такте '+baseline+'.</p>';
+  const text=probeName(namesFor(data.branches[0].before.cells),data.probe);
+  return '<div class="report"><b>'+heading+'</b>'+effect+'<small>Помеха · '+text+'<br>'+
+    label+(prediction==='none'?'':match?' сбылся':' не сбылся')+' · '+(n>1?'Повтор '+n:'Первая проба в этом окне')+'</small></div>';
+}
+function readTray(){
+  const records=JSON.parse(localStorage.getItem(labKey)||'[]');
+  if(!Array.isArray(records))throw Error('Нет доступа к записям');
+  return records;
+}
+function downloadTrial(record){
+  const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download='Genesis-'+(record.chapter+1)+'-'+Date.now()+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+function storedList(box){
+  const tray=document.createElement('details');
+  tray.innerHTML='<summary>Сохранённые пробы</summary><div></div>';
+  box.append(tray);
+  const items=tray.querySelector('div');
+  function populate(){
+    if(!tray.open)return;
+    items.replaceChildren();
+    let records;
+    try{records=readTray()}catch{items.textContent='Не удалось открыть хранилище браузера.';return}
+    if(!records.length){items.textContent='Здесь появятся пробы, которые ты сохранишь.';return}
+    for(const [index,record] of records.entries()){
+      const wrap=document.createElement('div');
+      wrap.innerHTML='<div class="entry"><span></span><button>Проверить</button><button>JSON</button></div><div></div>';
+      wrap.querySelector('span').textContent=(records.length-index)+' · '+record?.name;
+      const [verify,exportBtn]=wrap.querySelectorAll('button'),report=wrap.lastChild;
+      verify.onclick=()=>{
+        if(!verifyTrial(record)){report.textContent='Воспроизвести запись по текущим правилам не удалось.';return}
+        report.innerHTML='<small>Обе волны и результаты пробы воспроизвелись из ходов.</small>'+
+          labReport(record)+observations(record);
+      };
+      exportBtn.onclick=()=>downloadTrial(record);
+      items.append(wrap);
+    }
+  }
+  tray.ontoggle=populate;
+  return populate;
+}
+function openLab(){
+  if(!done||runs?.length!==2)return;
+  const pair=inspectPair(book.level,runs.map(r=>({branch:r.id+1,moves:log.branches[r.id].slice(0,r.pos)})));
+  const names=namesFor(pair.branches[0].before.cells);
+  const lab=document.createElement('div');
+  lab.className='lab';
+  lab.innerHTML='<div id="reading" aria-live="polite"></div>'+
+    '<div id="keep" hidden><button id="saveTrial">Сохранить</button><button id="jsonTrial">Скачать JSON</button>'+
+    '<small id="saveStatus" role="status"></small></div>'+
+    '<h3>Одинаковая проба для обеих ветвей</h3>'+
+    '<p>На один пуск отключи общую нить в обе стороны или все исходящие передачи одного участника. История и победы сохранятся.</p>'+
+    '<label>Что отключить<select id="intervention"></select></label>'+
+    '<label>Совпадут ли такты двух ветвей после пробы?<select id="prediction">'+
+    '<option value="none">Без прогноза</option><option value="same">Совпадут</option>'+
+    '<option value="different">Разойдутся</option></select></label>'+
+    '<button class="start" id="tryBoth">Проверить обе ветви</button>'+
+    '<small>Прогноз фиксируется перед расчётом. Это игровая догадка без слепой проверки. Запись остаётся на устройстве только по твоему выбору.</small>';
+  modal('Разбор · '+level.name);
+  content.append(lab);
+  const refreshTray=storedList(lab);
+  lab.insertAdjacentHTML('beforeend',limits);
+  $('reading').innerHTML=observations(pair);
+  pair.choices.forEach((p,i)=>$('intervention').add(new Option(probeName(names,p),String(i))));
+  let attempt=0,record;
+  $('tryBoth').onclick=()=>{
+    const probe=pair.choices[+$('intervention').value],prediction=$('prediction').value;
+    record=trial(pair,probe,prediction,++attempt);
+    $('reading').innerHTML=labReport(record)+observations(record);
+    $('keep').hidden=false;
+    $('saveStatus').textContent='Можно оставить запись в этом браузере или скачать файл.';
+    $('saveTrial').disabled=false;
+    $('prediction').value='none';
+    $('tryBoth').textContent='Повторить пробу';
+    dialog.scrollTop=0;
+  };
+  $('jsonTrial').onclick=()=>downloadTrial(record);
+  $('saveTrial').onclick=()=>{
+    try{
+      const list=readTray();list.unshift(record);
+      localStorage.setItem(labKey,JSON.stringify(list));
+      $('saveStatus').textContent='Сохранено в этом браузере. Открой «Сохранённые пробы» для повторной проверки.';
+      $('saveTrial').disabled=true;refreshTray();
+    }catch{
+      $('saveStatus').textContent='Запись в браузере недоступна. Можно скачать JSON.';
+    }
+  };
+}
+$('analysis').onclick=openLab;
 
 </script>
 <script>
