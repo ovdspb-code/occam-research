@@ -231,6 +231,24 @@ body.cutting #caption{color:#ffeacb}
  #play.freeDone #speed{display:none}
 }
 #journal.pending #dot{background:#ffcb83;box-shadow:0 0 7px #ffbc64a0}#syncStatus{color:var(--ice)}
+.library,.resetChoices{display:flex;align-items:center;gap:6px}
+#tools #newGame,#menuNewGame{color:var(--ice);border-color:#81e7d069}
+#menuNewGame{background:#76eed515;margin-bottom:12px}
+#confirmNewGame{background:var(--ice);color:#082733;font-weight:600}
+.resetChoices{justify-content:flex-end;flex-wrap:wrap}
+.records #gamePicker{margin:4px 0 12px}
+@media(max-width:760px){
+ #tools{grid-template-columns:auto 1fr auto}
+ #tools #newGame{padding-inline:7px}
+}
+@media(max-width:365px){
+ #tools #cut{padding-inline:7px;gap:4px}
+ #tools #cut svg{display:none}
+ .library{gap:1px}
+}
+@media(max-height:510px) and (min-width:560px){
+ #tools #newGame{display:none}
+}
 </style>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
@@ -240,7 +258,7 @@ body.cutting #caption{color:#ffeacb}
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
-<meta name="genesis-version" content="1.5">
+<meta name="genesis-version" content="1.6">
 </head>
 <body>
 <canvas aria-label="Море. Потяни воду рядом с существом, чтобы создать течение."></canvas>
@@ -293,7 +311,8 @@ body.cutting #caption{color:#ffeacb}
     </div>
   </div>
   <div id="tools">
-    <button id="journal" title="Автоматическая запись на устройстве"><span id="dot"></span>Журнал</button>
+    <div class="library"><button id="journal" title="Автоматическая запись на устройстве"><span id="dot"></span>Журнал</button>
+      <button id="newGame">Новая игра</button></div>
     <div class="phase" id="phase"></div>
     <button id="cut" hidden><i data-icon="cut"></i>Разорвать</button>
   </div>
@@ -875,7 +894,7 @@ function save(){
   if(!bookReadable)return;
   try{localStorage.setItem(bookKey,JSON.stringify(book));stored=true}
   catch{
-    if(stored)notify('Сохранение недоступно. История останется до закрытия страницы.');
+    if(stored&&!localDb)notify('Сохранение недоступно. История останется до закрытия страницы.');
     stored=false;
   }
 }
@@ -933,13 +952,14 @@ function row(name,after,fn,active=false){
   content.appendChild(b);
 }
 $('close').onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target===dialog&&e.clientX!==0){
+dialog.onclick=e=>{if(!resetting&&e.target===dialog&&e.clientX!==0){
   const r=dialog.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
 }};
 $('level').onclick=showChapters;
 function showChapters(){
   modal('Главы');
+  newGameChoice();
   chapters.forEach((v,i)=>row((v.rule.free?'∞':String(i+1).padStart(2,'0'))+'　'+v.name,
     book.levels[i].won?'Пройдено':v.rule.free?'Свободная игра':'',()=>loadChapter(i),i===book.level));
 };
@@ -957,6 +977,7 @@ function history(){
   modal('История');
   content.innerHTML='<p>Ветвь '+(log.id+1)+'　·　Ход <b id="num">'+log.pos+'</b> из '+moves().length+'</p>'+
     '<input aria-label="Выбрать ход" type="range" min="0" max="'+moves().length+'" value="'+log.pos+'">';
+  newGameChoice();
   const slider=content.querySelector('input');
   slider.disabled=!moves().length;
   slider.oninput=()=>{
@@ -968,11 +989,12 @@ function history(){
   row('Изменить ход '+(log.pos+1),'Сохранить остальные',()=>{select(+slider.value);replace=true;refresh()});
   const change=content.lastChild;
   change.hidden=log.pos===moves().length;
-  row('С начала','Все ветви сохранятся',()=>select(0));
+  row('С начала главы','Ветви и победы сохранятся',()=>select(0));
   const help=document.createElement('p');help.textContent='После возврата новый ход начнёт отдельную ветвь.';content.append(help);
   log.branches.forEach((b,i)=>row('Ветвь '+(i+1),'Ходов · '+b.length,()=>select(b.length,i),i===log.id));
   const small=document.createElement('small');
-  small.textContent=stored?'История хранится в этом браузере.':'Сохранение недоступно. История хранится до закрытия страницы.';
+  small.textContent=stored||localDb&&committedRevision===archiveRevision?'История хранится в этом браузере.':
+    'Проверь сохранение в журнале. Там можно скачать все партии.';
   content.append(small);
 }
 function versus(){
@@ -1261,7 +1283,7 @@ function frame(now){
 }
 function startGame(){
   fit();loadChapter(book.level);
-  if(!stored)notify('История сохранится только до закрытия страницы');
+  if(!stored&&!localDb)notify('История сохранится только до закрытия страницы');
   requestAnimationFrame(frame);
 }
 
@@ -1594,7 +1616,8 @@ async function resumeGame(){
     const previous=await localJournal();
     if(previous){
       deviceId=previous.device;
-      if(previous.diary.next>=diary.next){
+      const delta=generation(previous.book)-generation(book);
+      if(delta>0||delta===0&&previous.diary.next>=diary.next){
         book=restoreBook(previous.book);
         diary=previous.diary;
         for(const e of diary.entries)if(e.status==='running')e.status='interrupted';
@@ -1617,7 +1640,7 @@ function queueArchive(data,history){
   archiveRevision++;
   checkpoint(archiveRevision);
   if(!hosted)return;
-  if(!data.entries.length&&!history.levels.some(l=>l.branches.some(b=>b.length))&&!readLegacy().length)return;
+  if(!generation(history)&&!data.entries.length&&!history.levels.some(l=>l.branches.some(b=>b.length))&&!readLegacy().length)return;
   setDelivery(navigator.onLine?'sync':'offline');
   if(!sending&&!pending)ensureDelivery(archiveConfig.delay_ms);
 }
@@ -1666,6 +1689,7 @@ async function uploadJournal(){
   pending=0;if(sending)return;
   sending=true;
   const rev=archiveRevision,count=diary.entries.length;
+  const total=count+(book.previousGames||[]).reduce((sum,g)=>sum+g.diary.entries.length,0);
   try{
     const blocks=snapshotBlocks();
     const snapshot=await Promise.all(blocks.map(fingerprint));
@@ -1673,7 +1697,7 @@ async function uploadJournal(){
     while(delta.length>archiveConfig.batch)await sendParts({parts:delta.splice(0,archiveConfig.batch)});
     await sendParts({parts:delta,snapshot,count});
     syncedParts.clear();for(const h of snapshot)syncedParts.add(h);
-    syncedCount=count;retry=0;
+    syncedCount=total;retry=0;
     setDelivery(rev===archiveRevision?'done':'sync');
   }catch{
     retry=Math.min(retry+1,5);
@@ -1690,10 +1714,87 @@ document.addEventListener('visibilitychange',()=>{
   else if(pending&&!sending){clearTimeout(pending);uploadJournal()}
 });
 
+// Каждая партия имеет собственные номера событий и ветвей. Прошлые книги
+// лежат рядом, без вложенных архивов. Старые версии — поколение ноль.
+function generation(history){return history.previousGames?.length||0}
+function nextGame(){
+  const {previousGames=[],...finished}=book;
+  const closed={...diary,entries:diary.entries.map(entry=>{
+    if(entry!==activeEntry)return entry;
+    const final={...entry};
+    updateEntry(final,runs,elapsed,'cancelled');
+    return final;
+  })};
+  const past={id:finished.gameId||newId(),endedAt:new Date().toISOString(),book:finished,diary:closed};
+  const gameId=newId();
+  return {book:{previousGames:[...previousGames,past],gameId,...blank()},
+    diary:{...emptyJournal(),gameId},device:deviceId};
+}
+async function commitGame(next){
+  // Один setItem включает всю предыдущую партию и новое пустое поле.
+  // Пока отдельный журнал не записан, его прежний gameId не подходит книге.
+  if(bookReadable&&journalReady){
+    try{localStorage.setItem(bookKey,JSON.stringify(next.book));return true}catch{}
+  }
+  if(!localDb)return false;
+  return new Promise(resolve=>{
+    try{
+      const tx=localDb.transaction('state','readwrite');
+      tx.oncomplete=()=>resolve(true);
+      tx.onabort=()=>resolve(false);
+      tx.objectStore('state').put(next,'game');
+    }catch{resolve(false)}
+  });
+}
+let resetting=false;
+async function confirmNewGame(){
+  if(resetting)return;
+  resetting=true;
+  $('confirmNewGame').disabled=$('cancelNewGame').disabled=$('close').disabled=true;
+  const next=nextGame();
+  const saved=await commitGame(next);
+  resetting=false;
+  $('confirmNewGame').disabled=$('cancelNewGame').disabled=$('close').disabled=false;
+  if(!saved){
+    $('resetInfo').textContent='Не удалось сохранить партию. Игра осталась на месте. Скачай журнал и проверь свободное место.';
+    return;
+  }
+  clearTimeout(noticeTimer);
+  activeEntry=lastComparison=runs=null;
+  navigationReady=done=paused=false;
+  rate=1;elapsed=clock=0;
+  $('speed').textContent='1×';
+  book=next.book;diary=next.diary;
+  dialog.close();
+  loadChapter(0);
+}
+function askNewGame(){
+  cancel();
+  const resume=!done&&!paused&&runs;
+  modal('Новая игра?');
+  content.innerHTML='<p id="resetInfo" role="status">Начнёшь с первой главы. Все главы вернутся к началу. Ходы, ветви и пробы этой партии останутся в журнале.</p>'+
+    '<div class="resetChoices"><button id="cancelNewGame">Отмена</button><button id="confirmNewGame">Начать заново</button></div>';
+  $('cancelNewGame').onclick=()=>dialog.close();
+  $('confirmNewGame').onclick=confirmNewGame;
+  if(resume)dialog.addEventListener('close',()=>{
+    if(runs===resume&&!done&&!document.hidden){paused=false;refresh()}
+  },{once:true});
+  $('cancelNewGame').focus();
+}
+function newGameChoice(){
+  const button=document.createElement('button');
+  button.id='menuNewGame';button.className='row';button.onclick=askNewGame;
+  button.innerHTML='<span>Новая игра</span><small>С первой главы</small>';
+  content.prepend(button);
+}
+dialog.oncancel=e=>{if(resetting)e.preventDefault()};
+$('newGame').onclick=askNewGame;
+
 let diary=emptyJournal(),activeEntry=null,lastComparison=null,journalReady=true,writable=true;
+if(book.gameId)diary.gameId=book.gameId;
 try{
   const loaded=JSON.parse(localStorage.getItem(journalKey));
-  if(loaded){
+  if(loaded&&loaded.gameId===book.gameId){
     if(!Array.isArray(loaded.entries)||!Number.isSafeInteger(loaded.next))throw Error();
     diary=loaded;
     for(const entry of diary.entries)if(entry.status==='running')entry.status='interrupted';
@@ -1727,7 +1828,7 @@ function startEntry(){
   updateEntry(activeEntry,runs,0,'running');flushJournal();
 }
 function finishEntry(status){
-  if(!activeEntry)return;
+  if(!activeEntry||resetting)return;
   updateEntry(activeEntry,runs,elapsed,status);
   if(status==='completed'&&activeEntry.kind==='compare')lastComparison=activeEntry.id;
   if(status!=='running')activeEntry=null;
@@ -1743,7 +1844,7 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('pagehide',e=>finishEntry(e.persisted?'running':'interrupted'));
 const actions={navigate:'Переход',current:'Течение',cut:'Разрыв',compare:'Сравнение',release:'Пуск',probe:'Проба'};
 const states={completed:'Завершено',cancelled:'Отменено',running:'В процессе',interrupted:'Прервано'};
-function describeItem(item,box){
+function describeItem(item,box,history){
   const chapter=chapters[item.chapter],names=namesFor(chapter.cells);
   const title=document.createElement('b'),info=document.createElement('div'),action=document.createElement('button');
   title.textContent=actions[item.kind]+' · '+chapter.name;
@@ -1759,7 +1860,7 @@ function describeItem(item,box){
     return;
   }
   if(item.kind==='probe'){
-    const report=unpackTrial(item,book);
+    const report=unpackTrial(item,history);
     const label={none:'Без прогноза',same:'Совпадут',different:'Разойдутся'};
     info.textContent=probeName(names,report.probe)+' · '+label[report.forecast.prediction]+
       (report.firstDifference.trial===null?' · такты совпали':' · различие на такте '+report.firstDifference.trial);
@@ -1775,7 +1876,7 @@ function describeItem(item,box){
     info.textContent=item.branches.map(r=>where(r)+' · '+(r.result||'до такта '+Math.floor(item.elapsedTicks))).join('\n');
     action.textContent='Сверить по ходам';
     action.onclick=()=>{
-      action.textContent=verifyRelease(item,book)?'Совпало':'Не совпало';
+      action.textContent=verifyRelease(item,history)?'Совпало':'Не совпало';
       action.disabled=true;
     };
     box.append(action);
@@ -1789,27 +1890,45 @@ function openJournal(){
   box.innerHTML='<b>'+text+'</b><p>Ходы, переходы по ветвям, пуски и пробы записываются автоматически.</p>'+
     '<p id="syncStatus" role="status"></p><button id="exportLog" class="start">Скачать журнал JSON</button>';
   $('syncStatus').textContent=archiveStatus();
-  if(diary.removed)box.insertAdjacentHTML('beforeend','<small>В старой версии выбыло событий — '+diary.removed+'. Сохранившиеся ветви включены.</small>');
-  $('exportLog').onclick=()=>{
-    let legacy=[];
-    try{legacy=readTray()}catch{}
-    downloadTrial(exportHistory(diary,book,legacy),'Genesis-Journal');
-  };
-  if(!diary.entries.length)box.insertAdjacentHTML('beforeend','<p>Следующий ход или пуск появится здесь.</p>');
-  const list=document.createElement('div');box.append(list);
-  const more=document.createElement('button');more.textContent='Показать ещё';box.append(more);
-  let index=diary.entries.length;
-  function show(){
-    for(let i=0;i<15&&index;i++){
-      const article=document.createElement('article');
-      try{describeItem(diary.entries[--index],article)}
-      catch{article.textContent='Не удалось прочитать запись.'}
-      list.append(article);
+  const games=book.previousGames||[];
+  let picker;
+  if(games.length){
+    const label=document.createElement('label');
+    label.textContent='Партия';
+    picker=document.createElement('select');picker.id='gamePicker';
+    picker.add(new Option('Текущая партия · '+(games.length+1),'current'));
+    for(let i=games.length-1;i>=0;i--){
+      const when=new Date(games[i].endedAt).toLocaleString('ru-RU');
+      picker.add(new Option('Партия '+(i+1)+' · '+when,String(i)));
     }
-    more.hidden=!index;
+    label.append(picker);box.prepend(label);
   }
-  more.onclick=show;show();
-  storedList(box);
+  const panel=document.createElement('div');box.append(panel);
+  function choose(){
+    const game=picker&&games[picker.value];
+    const data=game?game.diary:diary,history=game?game.book:book;
+    $('exportLog').textContent=game?'Скачать эту партию JSON':games.length?'Скачать все партии JSON':'Скачать журнал JSON';
+    $('exportLog').onclick=()=>downloadTrial(exportHistory(data,history,game?[]:readLegacy()),'Genesis-Journal');
+    panel.replaceChildren();
+    if(data.removed)panel.insertAdjacentHTML('beforeend','<small>В старой версии выбыло событий — '+data.removed+'. Сохранившиеся ветви включены.</small>');
+    if(!data.entries.length)panel.insertAdjacentHTML('beforeend',game?'<p>В этой партии нет событий.</p>':'<p>Следующий ход или пуск появится здесь.</p>');
+    const list=document.createElement('div');panel.append(list);
+    const more=document.createElement('button');more.textContent='Показать ещё';panel.append(more);
+    let index=data.entries.length;
+    function show(){
+      for(let i=0;i<15&&index;i++){
+        const article=document.createElement('article');
+        try{describeItem(data.entries[--index],article,history)}
+        catch{article.textContent='Не удалось прочитать запись.'}
+        list.append(article);
+      }
+      more.hidden=!index;
+    }
+    more.onclick=show;show();
+    if(!game)storedList(panel);
+  }
+  if(picker)picker.onchange=choose;
+  choose();
 }
 $('journal').onclick=openJournal;
 $('cut').onclick=()=>{
