@@ -54,6 +54,7 @@ function publicationStatus(record) {
 
 function verification(record) {
   if (record.verification) return record.verification;
+  if (record.journal_status && !record.doi && !record.links) return '';
   if (record.status === 'journal') return 'Journal peer review';
   if (record.type === 'preprint') return 'See the preprint for proof or validation details';
   return 'See source for verification details';
@@ -94,7 +95,9 @@ function publicationCard(record, { featured, candidate, scale } = {}) {
   title.append(link(record.title, `#${id}`));
   const authors = Array.isArray(record.authors) ? record.authors.join(', ') : record.authors;
   const context = [authors || 'Oleg Dolgikh', record.date ?? record.year, record.venue].filter(Boolean);
-  if (candidate) card.append(readinessIndicator(record.readiness.score, scale));
+  if (candidate && Number.isFinite(record.readiness.score)) {
+    card.append(readinessIndicator(record.readiness.score, scale));
+  }
   card.append(element('p', typeLabels[record.type] ?? record.type, 'eyebrow'), title,
     element('p', context.join(' · '), 'byline'));
 
@@ -103,6 +106,7 @@ function publicationCard(record, { featured, candidate, scale } = {}) {
 
   const facts = [
     ['Publication status', publicationStatus(record)],
+    ['Journal status', record.journal_status],
     ['Verification', verification(record)],
     [record.version_doi ? 'DOI (all versions)' : 'DOI', record.doi],
     ['Version DOI', record.version_doi],
@@ -116,8 +120,9 @@ function publicationCard(record, { featured, candidate, scale } = {}) {
     candidateLink.append(link('Journal candidate', `/publications/#${id}`));
     sourceLinks.append(candidateLink);
   }
-  card.append(metadata(facts), sourceLinks);
-  if (candidate) {
+  card.append(metadata(facts));
+  if (sourceLinks.childElementCount) card.append(sourceLinks);
+  if (candidate && record.readiness.next) {
     const next = element('p', '', 'next-step');
     next.append(element('strong', 'Next step'), ` ${record.readiness.next}`);
     card.append(next);
