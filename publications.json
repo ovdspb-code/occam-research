@@ -1,7 +1,45 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-21",
   "source": "Curated publication records and verified DOI metadata",
   "publications": [
+    {
+      "title": "Как порядок сборки упругой сети меняет условия будущих действий",
+      "doi": "10.5281/zenodo.25506057",
+      "version_doi": "10.5281/zenodo.25506058",
+      "type": "preprint",
+      "status": "preprint",
+      "venue": "Zenodo · v0.1",
+      "date": "2026-12-21",
+      "authors": [
+        "Oleg Dolgikh"
+      ],
+      "links": [
+        {
+          "label": "Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.25506057"
+        },
+        {
+          "label": "Version 0.1",
+          "url": "https://doi.org/10.5281/zenodo.25506058"
+        }
+      ],
+      "source": "manual",
+      "added": "2026-12-21",
+      "program": "fold",
+      "version": "0.1",
+      "license": "cc-by-4.0",
+      "anchor": "assembly-order-elastic-networks",
+      "summary": "Reordering a fixed list of probes during assembly changes which earlier actions are required for later ones in an elastic network. The working connections remain fixed.",
+      "scope": "In a scalar spring model with a prescribed assembly sequence, choose any subset of forks with two leaf children in a full rooted binary working tree. At each chosen fork, either child action suffices. At every other internal node, both are required. The construction preserves the working edges, the degrees of the labelled bodies and the pairs used in later operations.",
+      "verification": "The preprint gives a proof of the construction and its conditions.",
+      "readiness": {
+        "group": "new",
+        "score": 7,
+        "stage": "Specialist review pending",
+        "next": "Seek external specialist feedback on the construction and assess journal fit.",
+        "order": 23
+      }
+    },
     {
       "title": "Recovering joint output laws under random swaps",
       "doi": "10.5281/zenodo.25155197",
